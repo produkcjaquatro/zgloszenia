@@ -3,6 +3,7 @@
   "short_name": "Zgłoszenia",
   "description": "Zgłaszanie strat i zwrotów towaru z automatów Quatro Vend – działa także bez zasięgu.",
   "lang": "pl",
+  "id": "/zgloszenia/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
