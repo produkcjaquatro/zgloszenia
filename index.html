@@ -53,6 +53,13 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid #9bbcf0;outlin
 .msg.ok{background:#e8f5ee;color:var(--ok)}.msg.wait{background:#fff4e5;color:var(--warn)}.msg.err{background:#fdecec;color:var(--err)}
 .hint{color:var(--mute);font-size:14px;margin:6px 0 0}
 .empty{color:var(--mute)}
+.kody{margin-top:12px;display:grid;gap:10px}
+.kodItem{border:1px solid var(--line);border-radius:12px;padding:12px}
+.kodItem small{display:block;color:var(--mute)}
+.kodItem .kod{font-size:26px;font-weight:800;letter-spacing:1px;margin:6px 0;word-break:break-all;color:var(--ink)}
+.kodItem.gotowy{border-color:var(--ok);background:#e8f5ee}
+.kodRow{display:flex;gap:8px;margin-top:8px}
+.kodRow button{flex:1;font:inherit;font-weight:700;border:1px solid var(--ac);background:#fff;color:var(--ac);border-radius:10px;min-height:46px}
 </style>
 </head>
 <body>
@@ -80,6 +87,18 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid #9bbcf0;outlin
       <button type="button" class="btn sec" id="lokAdd" style="margin-top:10px">Zapisz lokalizację i automat</button>
       <p class="hint" id="lokMsg"></p>
     </div>
+  </section>
+
+  <section class="card" id="kodBox" hidden>
+    <h2>Kod nadania paczki</h2>
+    <p class="hint" style="margin-top:0">Potrzebujesz kodu, żeby nadać paczkę ze zwrotem? Wybierz na górze, skąd wysyłasz, i poproś – kod przyjdzie tutaj.</p>
+    <div class="two">
+      <div><label for="paczki">Liczba paczek</label><input id="paczki" type="number" inputmode="numeric" min="1" value="1"></div>
+      <div><label for="kodUw">Uwagi</label><input id="kodUw" autocomplete="off" placeholder="np. duży karton"></div>
+    </div>
+    <button type="button" class="btn sec" id="kodBtn">Poproś o kod nadania</button>
+    <div id="kodOut"></div>
+    <div class="kody" id="kody"></div>
   </section>
 
   <section class="card">
@@ -219,7 +238,7 @@ function ustawTryb(t){
   var z=tryb==='zwrot';
   $('h1').textContent=z?'Zwrot towaru do magazynu':'Strata towaru';
   $('lokLbl').textContent=z?'Skąd wysyłasz zwrot':'Lokalizacja';
-  $('przBox').hidden=z;$('uwBox').hidden=z||przyczyna!=='uszkodzony';
+  $('przBox').hidden=z;$('kodBox').hidden=!z;$('uwBox').hidden=z||przyczyna!=='uszkodzony';
   $('send').textContent=z?'Wyślij zgłoszenie zwrotu':'Wyślij zgłoszenie';
   $('modeHint').textContent=z?'Wybierz towar z listy, wpisz termin ważności i ilość sztuk, które odsyłasz.':'';
 }
@@ -296,6 +315,61 @@ window.addEventListener('offline',pokazKolejke);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)wyslij()});
 setInterval(wyslij,30000);
 ustawTryb(tryb);render();pokazKolejke();if(kolejka.length)wyslij();
+/* --- kody nadania paczek (tryb zwrotu) --- */
+var kody=store.get('zt_kody',[]);   // {id,pracownik,lokalizacja,automat,paczki,uwagi,utworzono,stan:'kolejka'|'wyslana'|'kod',kod,wystawil}
+function zapiszKody(){store.set('zt_kody',kody)}
+function teraz(){var d=new Date();return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function kodMsg(t,k){$('kodOut').innerHTML=t?'<div class="msg '+k+'" style="margin-top:12px">'+esc(t)+'</div>':''}
+function rysujKody(){
+  var widoczne=kody.slice(-6).reverse();
+  $('kody').innerHTML=widoczne.map(function(k){
+    var gl=esc(k.lokalizacja)+(k.automat?' · '+esc(k.automat):'')+' · '+k.paczki+' '+(k.paczki==1?'paczka':'paczki');
+    if(k.stan==='kod')return '<div class="kodItem gotowy"><small>Kod nadania · '+gl+'</small><div class="kod">'+esc(k.kod)+'</div><small>Wystawił(a): '+esc(k.wystawil||'—')+' · prośba z '+esc(k.utworzono)+'</small>'+
+      '<div class="kodRow"><button type="button" data-kc="'+esc(k.id)+'">Kopiuj kod</button><button type="button" data-kx="'+esc(k.id)+'">Paczka nadana – ukryj</button></div></div>';
+    return '<div class="kodItem"><small>'+gl+' · prośba z '+esc(k.utworzono)+'</small><b>'+(k.stan==='kolejka'?'Czeka na zasięg – prośba wyśle się sama':'Prośba wysłana – czekam na kod…')+'</b></div>';
+  }).join('');
+}
+$('kodBtn').addEventListener('click',function(){
+  var prac=$('prac').value.trim(),lok=$('lok').value===NOWA?'':$('lok').value,aut=wybranyAutomat(),n=parseInt($('paczki').value,10)||1;
+  if(!prac){kodMsg('Wpisz swoje imię i nazwisko na górze.','err');$('prac').focus();return}
+  if(!lok){kodMsg('Wybierz na górze, skąd wysyłasz zwrot.','err');$('lok').focus();return}
+  if(!aut){kodMsg('Wybierz na górze numer automatu.','err');return}
+  store.set('zt_prac',prac);
+  kody.push({id:uid(),pracownik:prac,lokalizacja:lok,automat:aut,paczki:Math.max(1,n),uwagi:$('kodUw').value.trim(),utworzono:teraz(),stan:'kolejka'});
+  zapiszKody();$('kodUw').value='';$('paczki').value=1;
+  kodMsg('Prośba zapisana w telefonie. Wysyłanie…','wait');rysujKody();synchKody();
+});
+$('kody').addEventListener('click',function(e){
+  var c=e.target.closest('[data-kc]'),x=e.target.closest('[data-kx]');
+  if(c){var k=kody.filter(function(q){return q.id===c.dataset.kc})[0];if(!k)return;
+    var ok=function(){c.textContent='Skopiowano ✓';setTimeout(function(){c.textContent='Kopiuj kod'},1500)};
+    try{navigator.clipboard.writeText(k.kod).then(ok,function(){prompt('Kod nadania:',k.kod)})}catch(er){prompt('Kod nadania:',k.kod)}}
+  if(x){kody=kody.filter(function(q){return q.id!==x.dataset.kx});zapiszKody();rysujKody()}
+});
+var kodTrwa=false;
+function synchKody(){
+  if(kodTrwa||!navigator.onLine)return;
+  var dowys=kody.filter(function(k){return k.stan==='kolejka'})[0];
+  if(dowys){
+    kodTrwa=true;setTimeout(function(){kodTrwa=false},25000);
+    var r={id:dowys.id,pracownik:dowys.pracownik,lokalizacja:dowys.lokalizacja,automat:dowys.automat,paczki:dowys.paczki,uwagi:dowys.uwagi,utworzono:dowys.utworzono};
+    try{google.script.run.withSuccessHandler(function(){kodTrwa=false;dowys.stan='wyslana';zapiszKody();rysujKody();kodMsg('Prośba o kod wysłana ✓ Kod pojawi się tutaj.','ok');setTimeout(synchKody,300)})
+      .withFailureHandler(function(){kodTrwa=false;kodMsg('Brak zasięgu. Prośba jest zapisana w telefonie i wyśle się sama.','wait')}).poprosOKod(r)}catch(er){kodTrwa=false}
+    return;
+  }
+  var ids=kody.filter(function(k){return k.stan==='wyslana'}).map(function(k){return k.id});
+  if(!ids.length)return;
+  kodTrwa=true;setTimeout(function(){kodTrwa=false},25000);
+  try{google.script.run.withSuccessHandler(function(lista){kodTrwa=false;var nowy=false;
+      (lista||[]).forEach(function(s){kody.forEach(function(k){if(k.id===s.id&&s.kod&&k.stan!=='kod'){k.stan='kod';k.kod=s.kod;k.wystawil=s.wystawil;nowy=true}})});
+      if(nowy){zapiszKody();rysujKody();kodMsg('Przyszedł kod nadania ✓','ok');try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(er){}}})
+    .withFailureHandler(function(){kodTrwa=false}).statusKodow(ids)}catch(er){kodTrwa=false}
+}
+window.addEventListener('online',synchKody);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)synchKody()});
+setInterval(synchKody,30000);
+rysujKody();synchKody();
+
 })();
 </script>
 </body>
