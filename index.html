@@ -127,7 +127,7 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid #9bbcf0;outlin
   </section>
   <section class="card" id="wizBox" hidden>
     <h2 id="wizHead"></h2>
-    <label>Lista kontrolna</label>
+    <label>Checklista wizyty</label>
     <div id="wizLista"></div>
     <div id="wizProblem" class="msg wait" hidden style="margin-top:10px"></div>
     <div id="wizZadBox"><label>Do zrobienia przy tej wizycie</label>
@@ -141,13 +141,13 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid #9bbcf0;outlin
     <div id="wizOut" style="margin-top:12px"></div>
   </section>
   <section class="card" id="awBox" hidden>
-    <h2>Zgłoś awarię</h2>
+    <h2>Zgłoś usterkę</h2>
     <label for="awAut">Automat</label><select id="awAut"></select>
     <label for="awTyp">Co się zepsuło</label><select id="awTyp"></select>
     <label for="awOpis">Opis (krótko)</label><textarea id="awOpis" placeholder="np. nie przyjmuje kart, spirala 23 się nie kręci"></textarea>
     <label for="awFoto">Zdjęcie (jeśli się da)</label><input id="awFoto" type="file" accept="image/*" capture="environment">
     <div id="awPrev"></div>
-    <button type="button" class="btn" id="awWyslij">Wyślij zgłoszenie awarii</button>
+    <button type="button" class="btn" id="awWyslij">Wyślij zgłoszenie usterki</button>
     <button type="button" class="btn sec" id="awAnuluj">Wróć</button>
     <div id="awOut" style="margin-top:12px"></div>
   </section>
@@ -564,20 +564,21 @@ function pobierzTrase(){
 }
 function karta(a,naTrasie){
   var odw=ODWIEDZONE[a.numer]===dzisIso();
-  var zad=(a.zadania||[]).filter(function(z){return z.kod!=='CZ'});
+  var zad=(a.zadania||[]).filter(function(z){return z.kod!=='P1'});
   var n=a.nayax,po=(a.zadania||[]).some(function(z){return z.zostalo<0})||(a.awarie||[]).length;
-  return '<div class="aItem'+(odw?' done':po?' alarm':'')+'"><div class="aHead"><b>'+esc(a.numer)+'</b> '+esc(a.lokalizacja)+'<span class="aTyp">'+esc(a.typ)+'</span></div>'+
+  return '<div class="aItem'+(odw?' done':po?' alarm':'')+'"><div class="aHead"><b>'+esc(a.numer)+'</b> '+esc(a.lokalizacja)+'<span class="aTyp">'+esc(a.typ)+'</span>'+(a.czasMin&&!odw?'<span class="aTyp">~'+a.czasMin+' min</span>':'')+'</div>'+
     (odw?'<div class="ok">✓ Wizyta zapisana dziś</div>':'')+
-    (a.powody&&a.powody.length&&!odw?'<ul class="pow">'+a.powody.map(function(p){return '<li'+(/PO TERMINIE|^Awaria/.test(p)?' class="red"':'')+'>'+esc(p)+'</li>'}).join('')+'</ul>':'')+
+    (a.powody&&a.powody.length&&!odw?'<ul class="pow">'+a.powody.map(function(p){return '<li'+(/PO TERMINIE|^Awaria|^Usterka/.test(p)?' class="red"':'')+'>'+esc(p)+'</li>'}).join('')+'</ul>':'')+
     (zad.length&&!odw?'<div class="zad">Przygotuj się: '+zad.map(function(z){return esc(z.nazwa)+(z.zakres?' ('+esc(z.zakres)+')':'')}).join('; ')+'</div>':'')+
     (n&&n.pct!==null&&n.pct!==undefined?'<div class="hint">Stan w Nayax: '+n.pct+'%'+(n.puste?' · niskie: '+esc(n.puste):'')+'</div>':'')+
     '<button type="button" class="btn'+(naTrasie&&!odw?'':' sec')+'" data-wiz="'+esc(a.numer)+'">'+(odw?'Dodaj kolejną wizytę':'Rozpocznij wizytę')+'</button>'+
-    '<div class="aLinks">'+(a.adres?'<a href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(a.adres)+'" target="_blank" rel="noopener">Nawiguj</a>':'')+'<button type="button" data-aw="'+esc(a.numer)+'">Zgłoś awarię</button></div></div>';
+    '<div class="aLinks">'+(a.adres?'<a href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(a.adres)+'" target="_blank" rel="noopener">Nawiguj</a>':'')+'<button type="button" data-aw="'+esc(a.numer)+'">Zgłoś usterkę</button></div></div>';
 }
 function rysujTrase(info){
   if(!DANE){$('trasaInfo').textContent=info||(navigator.onLine?'Pobieranie danych…':'Brak danych – połącz się z internetem, żeby pobrać listę automatów.');$('trasaList').innerHTML='';return}
   var t=DANE.trasa||{automaty:[]},byNum={};DANE.automaty.forEach(function(a){byNum[a.numer]=a});
-  $('trasaInfo').textContent=info||('Dane z '+plDate(DANE.dzis)+'.');
+  var hm=function(m){m=Math.round(m);return Math.floor(m/60)+' h '+(m%60?m%60+' min':'')};
+  $('trasaInfo').textContent=info||(('Dane z '+plDate(DANE.dzis)+'.')+(t.czas?' Plan na ok. '+hm(t.czas)+': przy automatach '+hm(t.praca)+', dojazd '+hm(t.dojazd)+', pakowanie '+t.pakowanie+' min.'+(t.pominiete&&t.pominiete.length?' Nie zmieściły się: '+t.pominiete.join(', ')+'.':''):''));
   var naTrasie=t.automaty.map(function(n){return byNum[n]}).filter(Boolean);
   $('trasaHead').textContent=naTrasie.length?'Podpowiedź na dziś: kierunek '+t.kierunek:'Dziś nic pilnego';
   $('trasaList').innerHTML=naTrasie.length?naTrasie.map(function(a){return karta(a,true)}).join(''):'<p class="empty">Żaden automat nie wymaga dziś wizyty. Możesz wybrać automat z pełnej listy.</p>';
@@ -601,7 +602,7 @@ function otworzWizyte(num){
   var aw=(a.awarie||[]);
   $('wizZadBox').hidden=!zad.length&&!aw.length;
   $('wizZad').innerHTML=zad.map(function(z){var cz=z.czynnosci&&z.czynnosci.length?z.czynnosci:['Wykonano'];return '<div class="przeg'+(z.zostalo<0?' red':'')+'" data-zk="'+esc(z.kod)+'"><b>'+esc(z.nazwa)+'</b> <small>'+(z.zostalo<0?'PO TERMINIE '+(-z.zostalo)+' dni':z.zostalo===0?'termin dziś':'termin za '+z.zostalo+' dni')+'</small>'+cz.map(function(c){return '<label class="zadChk"><input type="checkbox" data-zc="'+esc(z.kod)+'" value="'+esc(c)+'"> <span>'+esc(c)+'</span></label>'}).join('')+'<small class="mute">Odhacz wszystkie czynności, jeśli robisz ten przegląd teraz. Jeśli nie – zostaw puste.</small></div>'}).join('')+
-    aw.map(function(x){return '<label class="zadChk red"><input type="checkbox" data-awn="'+esc(x.id)+'"> <span><b>Awaria naprawiona: '+esc(x.typ)+'</b>'+(x.opis?' – '+esc(x.opis):'')+(x.komentarz?'<br><small>Biuro: '+esc(x.komentarz)+'</small>':'')+'</span></label>'}).join('');
+    aw.map(function(x){return '<label class="zadChk red"><input type="checkbox" data-awn="'+esc(x.id)+'"> <span><b>Usterka usunięta: '+esc(x.typ)+'</b>'+(x.opis?' – '+esc(x.opis):'')+(x.komentarz?'<br><small>Biuro: '+esc(x.komentarz)+'</small>':'')+'</span></label>'}).join('');
   $('wizUw').value='';$('wizFoto').value='';$('wizPrev').innerHTML='';$('wizOut').innerHTML='';$('wizProblem').hidden=true;
   ustawWidok('trasa');window.scrollTo(0,0);
 }
@@ -613,7 +614,7 @@ $('wizLista').addEventListener('click',function(e){
   Object.keys(wiz.lista).forEach(function(k){if(!wiz.lista[k])prob.push(+k)});
   var terminy=wiz.a.typ!=='Kawa'&&prob.indexOf(1)>=0,test=prob.indexOf(items.length-1)>=0;
   $('wizProblem').hidden=!prob.length;
-  $('wizProblem').innerHTML=prob.length?'<b>Opisz problem w uwagach.</b>'+(terminy?'<br><button type="button" class="btn sec" id="wizStrata">Zgłoś stratę towaru z tego automatu</button>':'')+(test?'<br><button type="button" class="btn sec" data-aw="'+esc(wiz.a.numer)+'">Zgłoś awarię tego automatu</button>':''):'';
+  $('wizProblem').innerHTML=prob.length?'<b>Opisz problem w uwagach.</b>'+(terminy?'<br><button type="button" class="btn sec" id="wizStrata">Zgłoś stratę towaru z tego automatu</button>':'')+(test?'<br><button type="button" class="btn sec" data-aw="'+esc(wiz.a.numer)+'">Zgłoś usterkę tego automatu</button>':''):'';
   var s=$('wizStrata');if(s)s.onclick=function(){store.set('zt_lok',wiz.a.lokalizacja);store.set('zt_aut',wiz.a.numer);rysujLoki();ustawTryb('strata');ustawWidok('zgl');window.scrollTo(0,0)};
 });
 $('wizFoto').addEventListener('change',function(){
@@ -640,7 +641,7 @@ $('wizZapisz').addEventListener('click',function(){
     if(on.length===all.length&&all.length){zad.push(k);czyn[k]=on}else if(on.length)niepelne.push(box.querySelector('b').textContent)});
   if(niepelne.length){$('wizOut').innerHTML='<div class="msg err">'+esc(niepelne.join(', '))+': odhacz wszystkie czynności albo żadnej (przegląd zostanie na następną wizytę).</div>';return}document.querySelectorAll('#wizZad [data-awn]').forEach(function(c){if(c.checked)awn.push(c.dataset.awn)});
   var lista={};items.forEach(function(t,i){lista[t]=!!wiz.lista[i]});
-  var d=new Date(),rodzaj=zad.length?zad.map(function(z){return z==='CZ'?'Czyszczenie':z}).join(' + '):'Obsługa';
+  var d=new Date(),rodzaj=zad.length?zad.map(function(z){return z==='P1'?'Mycie i dezynfekcja':z==='P3'||z==='P4'?'Przegląd techniczny '+z:z}).join(' + '):'Serwis bieżący';
   var w={id:uid(),automat:wiz.a.numer,data:dzisIso(),godzina:('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2),rodzaj:rodzaj+(awn.length?' + naprawa':''),start:wiz.start,awarie:awn,czynnosci:czyn,lista:lista,uwagi:$('wizUw').value.trim(),zadania:zad,zdjecie:{dane:wiz.foto,typ:'image/jpeg'}};
   dodajDoKolejkiWizyt(w,function(ok){
     if(!ok){$('wizOut').innerHTML='<div class="msg err">Telefon nie ma miejsca na zapis zdjęcia. Usuń stare zdjęcia z telefonu i spróbuj ponownie.</div>';return}
@@ -686,14 +687,14 @@ function otworzAwarie(num){
   $('awAut').innerHTML=lista.map(function(a){return '<option value="'+esc(a.numer)+'"'+(a.numer===num?' selected':'')+'>'+esc(a.numer)+' '+esc(a.lokalizacja)+'</option>'}).join('');
   $('awTyp').innerHTML='<option value="">— wybierz —</option>'+((DANE&&DANE.typyAwarii)||['Inne']).map(function(t){return '<option>'+esc(t)+'</option>'}).join('');
   $('awOpis').value='';$('awFoto').value='';$('awPrev').innerHTML='';$('awOut').innerHTML='';awFoto=null;
-  $('awBox').hidden=false;$('trasaBox').hidden=true;$('wizBox').hidden=true;$('h1').textContent='Zgłoszenie awarii';window.scrollTo(0,0);
+  $('awBox').hidden=false;$('trasaBox').hidden=true;$('wizBox').hidden=true;$('h1').textContent='Zgłoszenie usterki';window.scrollTo(0,0);
 }
 function zamknijAwarie(){$('awBox').hidden=true;$('h1').textContent='Trasa i wizyty';if(awPowrot==='wiz'&&wiz){$('wizBox').hidden=false}else{ustawWidok('trasa')}}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-aw]');if(b)otworzAwarie(b.dataset.aw)});
 $('awAnuluj').addEventListener('click',zamknijAwarie);
 $('awFoto').addEventListener('change',function(){
   var f=$('awFoto').files[0];if(!f)return;var img=new Image(),url=URL.createObjectURL(f);
-  img.onload=function(){var m=1600,s=Math.min(1,m/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);var d=c.toDataURL('image/jpeg',0.75);URL.revokeObjectURL(url);awFoto=d.split(',')[1];$('awPrev').innerHTML='<img src="'+d+'" alt="Zdjęcie awarii">'};
+  img.onload=function(){var m=1600,s=Math.min(1,m/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);var d=c.toDataURL('image/jpeg',0.75);URL.revokeObjectURL(url);awFoto=d.split(',')[1];$('awPrev').innerHTML='<img src="'+d+'" alt="Zdjęcie usterki">'};
   img.src=url;
 });
 $('awWyslij').addEventListener('click',function(){
@@ -701,13 +702,13 @@ $('awWyslij').addEventListener('click',function(){
   var x={id:uid(),automat:$('awAut').value,typ:$('awTyp').value,opis:$('awOpis').value.trim(),zdjecie:awFoto?{dane:awFoto,typ:'image/jpeg'}:null};
   bazaWizyt(function(db){if(!db){$('awOut').innerHTML='<div class="msg err">Nie udało się zapisać w telefonie.</div>';return}
     var t=db.transaction('awarie','readwrite');t.objectStore('awarie').put(x);
-    t.oncomplete=function(){zamknijAwarie();$('trasaInfo').textContent='Awaria zapisana w telefonie. Wysyłanie…';synchAwarie()}});
+    t.oncomplete=function(){zamknijAwarie();$('trasaInfo').textContent='Usterka zapisana w telefonie. Wysyłanie…';synchAwarie()}});
 });
 var awTrwa=false;
 function synchAwarie(){
   bazaWizyt(function(db){if(!db)return;var q=db.transaction('awarie','readonly').objectStore('awarie').getAll();q.onsuccess=function(){
     var l=q.result||[];if(awTrwa||!l.length||!PIN||!navigator.onLine)return;awTrwa=true;var x=l[0];var k=setTimeout(function(){awTrwa=false},60000);
-    try{google.script.run.withSuccessHandler(function(){clearTimeout(k);awTrwa=false;db.transaction('awarie','readwrite').objectStore('awarie').delete(x.id);$('trasaInfo').textContent='Awaria zgłoszona ✓ Kierownik dostał e-mail.';setTimeout(synchAwarie,400);pobierzTrase()})
+    try{google.script.run.withSuccessHandler(function(){clearTimeout(k);awTrwa=false;db.transaction('awarie','readwrite').objectStore('awarie').delete(x.id);$('trasaInfo').textContent='Usterka zgłoszona ✓ Kierownik dostał e-mail.';setTimeout(synchAwarie,400);pobierzTrase()})
       .withFailureHandler(function(){clearTimeout(k);awTrwa=false}).zglosAwarie(PIN,x)}catch(e){awTrwa=false}
   }});
 }
