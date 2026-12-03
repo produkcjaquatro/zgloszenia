@@ -107,6 +107,31 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid #9bbcf0;outlin
 .poz{display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:center;margin-top:8px}.poz input{text-align:center;font-size:18px;font-weight:700}
 .rItem{border-bottom:1px solid var(--line);padding:9px 0;font-size:15px}.rItem small{color:var(--mute)}.rItem.anul{text-decoration:line-through;color:var(--mute)}
 .kodP{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 0;font-size:16px}.kodP b{letter-spacing:1px}.kodP.uzyty{color:var(--err)}
+
+/* ---- nowy wygląd ---- */
+body{background:#f3f5f8;font-size:16px}
+header{position:sticky;top:0;z-index:15;background:#fff;border-bottom:1px solid #e3e7ec;padding:calc(8px + env(safe-area-inset-top)) 14px 8px}
+header .logo{height:20px}header h1{font-size:17px}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:#e8f0fc;color:#1a4fae;margin-left:6px;vertical-align:2px}
+.card{background:#fff;border:1px solid #e3e7ec;border-radius:12px}
+main{padding:12px 12px 140px}
+.btn{border-radius:10px;font-weight:600;min-height:50px}
+.btn.sec{background:#fff}
+input,textarea,select{border-radius:8px;background:#f7f8fa;border-color:#dde2e8}
+.aItem{border:1px solid #e3e7ec;border-left:4px solid var(--ac);border-radius:0 10px 10px 0;background:#fff}
+.aItem.alarm{border-left-color:var(--err);background:#fff}.aItem.done{border-left-color:var(--ok);background:#fff}
+.bar{padding:4px 14px !important;padding-bottom:calc(4px + env(safe-area-inset-bottom)) !important;font-size:12px;color:var(--mute)}
+#nav{position:fixed;left:0;right:0;bottom:calc(25px + env(safe-area-inset-bottom));z-index:20;background:#fff;border-top:1px solid #e3e7ec;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px 4px 2px;margin:0}
+#nav .tog{border:0;background:none;color:#7a8391;min-height:52px;padding:4px 2px;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:8px}
+#nav .tog.on{color:var(--ac);background:#eef4fd}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 6px}
+.kpi div{background:#f3f5f8;border-radius:10px;padding:9px}.kpi b{display:block;font-size:19px}.kpi span{font-size:12px;color:var(--mute)}
+.menuL button{display:flex;width:100%;justify-content:space-between;align-items:center;border:0;border-bottom:1px solid #eef0f3;background:none;font:inherit;padding:15px 4px;color:var(--ink);text-align:left}
+.rolka{height:calc(100dvh - 160px);overflow-y:auto;scroll-snap-type:y mandatory;border-radius:12px}
+.rk{scroll-snap-align:start;scroll-snap-stop:always;min-height:calc(100dvh - 160px);padding:22px 20px;display:flex;flex-direction:column;justify-content:flex-start;border-bottom:1px solid #e3e7ec;background:#fff}
+.rk .big{font-size:52px;font-weight:700;line-height:1.1;margin:10px 0}.rk.dobrze .big{color:var(--ok)}.rk.zle .big{color:var(--err)}.rk.uwaga .big{color:var(--warn)}
+.rk ul{margin:12px 0 0;padding-left:18px;color:#333;font-size:15px}
+.instr details{border-bottom:1px solid #eef0f3;padding:10px 0}.instr summary{font-weight:600;cursor:pointer}.instr ol{margin:8px 0 0;padding-left:20px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -120,12 +145,13 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid #9bbcf0;outlin
     <div class="row"><button type="button" class="btn" id="instBtn" hidden>Zainstaluj</button><button type="button" class="btn sec later" id="instLater">Później</button></div>
   </section>
   <section class="card">
-    <div class="who"><span>Zalogowany: <b id="kto"></b></span><button type="button" id="wyloguj">Wyloguj</button></div>
-    <div class="two" id="nav" style="margin-top:8px"><button type="button" class="tog on" data-w="trasa">Trasa i wizyty</button><button type="button" class="tog" data-w="zgl">Straty i zwroty</button><button type="button" class="tog" data-w="pacz" id="navPacz">Moje paczki</button></div>
+    <div class="who"><span>Zalogowany: <b id="kto"></b><span class="chip" id="rolaChip"></span></span><button type="button" id="wyloguj">Wyloguj</button></div>
+    <nav id="nav"><button type="button" class="tog on" data-w="trasa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M12 19h4.5a3.5 3.5 0 0 0 0-7h-8a3.5 3.5 0 0 1 0-7H12"/></svg><span>Trasa</span></button><button type="button" class="tog" data-w="pacz"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span id="navPacz">Paczki</span></button><button type="button" class="tog" data-w="zgl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 14h6"/></svg><span>Straty</span></button><button type="button" class="tog" data-w="wiecej"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>Więcej</span></button></nav>
   </section>
   <section class="card" id="trasaBox">
     <div id="trasaOgl"></div>
     <h2 id="trasaHead">Trasa</h2>
+    <div class="kpi" id="trasaKpi"></div>
     <p class="hint" style="margin-top:0" id="trasaInfo"></p>
     <p class="hint" id="wizQueue" style="color:var(--warn);font-weight:600"></p>
     <div id="trasaList"></div>
@@ -163,6 +189,17 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid #9bbcf0;outlin
     <div id="paczRuchy"></div>
     <button type="button" class="btn sec" id="paczOdswiez">Odśwież</button>
   </section>
+  <section class="card" id="wiecejBox" hidden>
+    <h2>Więcej</h2>
+    <div class="menuL"><button type="button" data-go="stat">Statystyki <span>›</span></button><button type="button" data-go="instr">Instrukcje <span>›</span></button><button type="button" data-go="aw">Zgłoś usterkę <span>›</span></button><button type="button" data-go="wyl">Wyloguj <span>›</span></button></div>
+  </section>
+  <section class="card" id="statBox" hidden>
+    <h2>Statystyki</h2>
+    <div class="two"><select id="stOkres"><option value="m0">Ten miesiąc</option><option value="m1">Poprzedni miesiąc</option><option value="d30">Ostatnie 30 dni</option><option value="all">Od początku</option></select><select id="stMag"></select></div>
+    <p class="hint" id="stInfo"></p><div id="stOut"></div>
+  </section>
+  <section class="card" id="instrBox" hidden><h2>Instrukcje</h2><div class="instr" id="instrOut"></div></section>
+  <section id="rolkaBox" hidden><div style="display:flex;gap:8px;margin-bottom:8px"><button type="button" class="btn" id="rkKopiuj" style="margin:0">Kopiuj dane dla Claude</button><button type="button" class="btn sec" id="rkOdswiez" style="margin:0;max-width:120px">Odśwież</button></div><p class="hint" id="rkInfo" style="margin:0 0 8px"></p><div class="rolka" id="rkOut"></div></section>
   <section class="card" id="awBox" hidden>
     <h2>Zgłoś usterkę</h2>
     <label for="awAut">Automat</label><select id="awAut"></select>
@@ -518,7 +555,7 @@ function pobierzPaczki(){
   if(!navigator.onLine){$('paczInfo').textContent='Brak zasięgu – pokazuję ostatnio pobrany stan.';return}
   $('paczInfo').textContent='Pobieranie stanu…';
   try{google.script.run.withSuccessHandler(function(d){PACZ=d;store.set('zt_pacz',d);
-      if(d.rola&&d.rola!==ROLA){ROLA=d.rola;store.set('zt_rola',ROLA);$('navPacz').textContent=ROLA==='magazynier'?'Magazyn':'Moje paczki'}
+      if(d.rola&&d.rola!==ROLA){ROLA=d.rola;store.set('zt_rola',ROLA);$('navPacz').textContent=ROLA==='magazynier'?'Magazyn':'Paczki'}
       $('paczInfo').textContent='Stan z '+new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})+'.';rysujPaczki()})
     .withFailureHandler(function(e){$('paczInfo').textContent=(e&&e.message)||'Nie udało się pobrać stanu.'}).danePaczek(PIN)}catch(e){}
 }
@@ -613,6 +650,51 @@ $('paczAkc').addEventListener('click',function(e){var b=e.target.closest('[data-
 $('paczKody').addEventListener('click',function(e){var b=e.target.closest('[data-kusun]');if(!b)return;if(!confirm('Usunąć kod '+b.dataset.kusun+'?'))return;wyslijPacz('usunKodZwrotu',[b.dataset.kusun],function(){pobierzPaczki()})});
 $('paczOdswiez').addEventListener('click',pobierzPaczki);
 
+
+/* ===================== Więcej: statystyki, instrukcje, Rolka ===================== */
+document.querySelectorAll('#wiecejBox [data-go]').forEach(function(b){b.addEventListener('click',function(){var g=b.dataset.go;
+  if(g==='stat'||g==='instr')ustawWidok(g);else if(g==='aw')otworzAwarie('');else if(g==='wyl')$('wyloguj').click()})});
+function okres(v){var d=new Date(),iso=function(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)};
+  if(v==='m0')return [iso(new Date(d.getFullYear(),d.getMonth(),1)),iso(d)];if(v==='m1')return [iso(new Date(d.getFullYear(),d.getMonth()-1,1)),iso(new Date(d.getFullYear(),d.getMonth(),0))];
+  if(v==='d30'){var a=new Date(d);a.setDate(a.getDate()-30);return [iso(a),iso(d)]}return ['','']}
+var STAT=null;
+function rysujStat(pobierz){
+  if(pobierz){var o=okres($('stOkres').value);if(!navigator.onLine){$('stInfo').textContent='Brak zasięgu.';return}$('stInfo').textContent='Pobieranie…';
+    try{google.script.run.withSuccessHandler(function(d){STAT=d;$('stInfo').textContent=(o[0]?'Okres: '+o[0]+' – '+o[1]:'Od początku')+'.';
+      var k=$('stMag').value;$('stMag').innerHTML=d.magazyny.map(function(m){return '<option value="'+esc(m.kod)+'">'+esc(m.nazwa)+'</option>'}).join('');if(k)$('stMag').value=k;$('stMag').hidden=d.magazyny.length<2;rysujStat(false)})
+      .withFailureHandler(function(e){$('stInfo').textContent=(e&&e.message)||'Nie udało się pobrać.'}).statPaczek(PIN,o[0],o[1])}catch(e){}return}
+  if(!STAT)return;var mk=$('stMag').value||(STAT.magazyny[0]||{}).kod,w=STAT.wynik[mk];if(!w){$('stOut').innerHTML='<p class="hint">Brak przypisanego magazynu.</p>';return}
+  var mg=ROLA==='magazynier',rows=STAT.produkty.filter(function(p){return w.produkty[p.kod]});
+  $('stOut').innerHTML=(rows.length?'<table class="stT"><tr><td><b>Produkt</b></td><td class="n" style="font-size:13px">Zeszło</td><td class="n" style="font-size:13px">Straty ≈ paczki</td><td class="n" style="font-size:13px">Straty / zużycie</td>'+(mg?'<td class="n" style="font-size:13px">Utyl.</td>':'')+'</tr>'+
+    rows.map(function(p){var x=w.produkty[p.kod];return '<tr><td>'+esc(p.nazwa)+'</td><td class="n">'+x.zeszlo+'</td><td class="n">'+(Math.round(x.stratyPaczki*100)/100)+' <small style="color:var(--mute)">('+x.straty+')</small></td><td class="n">'+(x.zeszlo?Math.round(x.stratyPaczki/x.zeszlo*100)+'%':'–')+'</td>'+(mg?'<td class="n">'+x.utyl+'</td>':'')+'</tr>'}).join('')+'</table>':'<p class="hint">Brak wpisów w tym okresie.</p>')+
+    (Object.keys(w.automaty).length?'<h3 style="font-size:16px;margin:16px 0 4px">„Paczka zeszła” według automatu</h3>'+Object.keys(w.automaty).sort().map(function(a){return '<div class="rItem"><b>'+esc(a)+'</b> · '+Object.keys(w.automaty[a]).map(function(k){var p=STAT.produkty.filter(function(x){return x.kod===k})[0];return esc(p?p.nazwa:k)+' × '+w.automaty[a][k]}).join(', ')+'</div>'}).join(''):'')+
+    (w.straty.length?'<h3 style="font-size:16px;margin:16px 0 4px">Zgłoszone straty</h3>'+w.straty.slice().reverse().slice(0,30).map(function(s){var p=STAT.produkty.filter(function(x){return x.kod===s[1]})[0];return '<div class="rItem">'+esc(p?p.nazwa:s[1])+' '+s[2]+'%'+(s[3]?' · '+esc(s[3]):'')+'<br><small>'+esc(s[0])+' · '+esc(s[4])+(s[5]?' · '+esc(s[5]):'')+'</small></div>'}).join(''):'');
+}
+$('stOkres').addEventListener('change',function(){rysujStat(true)});$('stMag').addEventListener('change',function(){rysujStat(false)});
+var INSTR={
+ pracownik:[['Rozpoczęcie dnia',['Otwórz aplikację i sprawdź „Trasa na dziś” – kolejność automatów i plan dnia.','Spakuj towar i pełne paczki proszków na trasę.','Przeczytaj ogłoszenie na górze ekranu, jeśli jest.']],
+  ['Wizyta w automacie',['Przy automacie naciśnij „Rozpocznij wizytę”.','Przejdź checklistę – każdy punkt OK albo Problem.','Kawomat dosyp zawsze do pełna. Jeśli zabrakło produktu – zaznacz „Nie dosypałem do pełna”.','Jeśli jest przegląd – odhacz wszystkie czynności.','Zrób zdjęcie i naciśnij „Zapisz wizytę”. Bez zasięgu wizyta wyśle się sama później.']],
+  ['Paczka zeszła',['Gdy paczka proszku jest pusta: Paczki → „Paczka zeszła”.','Wybierz produkt i automat, przy którym paczka się skończyła.','Wpisuj od razu – nie zbieraj na koniec dnia.']],
+  ['Strata i utylizacja',['Rozsypane lub zmarnowane: „Strata” – podaj % paczki i powód (100% = cała paczka).','Przeterminowane lub uszkodzone pełne paczki: „Utylizacja” z powodem.']],
+  ['Usterka',['Więcej → „Zgłoś usterkę” albo przycisk przy automacie.','Wybierz rodzaj, opisz krótko, dodaj zdjęcie. Kierownik dostanie e-mail.']],
+  ['Zwrot towaru i kod InPost',['Straty → „Zwrot do magazynu”, wpisz towar.','Naciśnij „Poproś o kod” – kod pojawi się w aplikacji.']]],
+ magazynier:[['Przyjęcie dostawy',['Magazyn → wybierz „Magazyn główny” → „Przyjęcie”.','Przelicz paczki dwa razy i wpisz liczby. Dokument dostaje numer PZ.']],
+  ['Wydanie do terenu i zwrot',['„Do terenu”: wybierz magazyn i liczby paczek – numer PR.','„Zwrot z terenu”: wpisz dopiero, gdy paczki fizycznie wróciły – numer ZW.','Wydawaj najpierw paczki z najkrótszą datą ważności.']],
+  ['Utylizacja i straty',['Uszkodzone lub przeterminowane: „Utylizacja” z powodem.','Różnic na półkach nie poprawiaj sam – zgłoś kierownikowi.']],
+  ['Stany minimalne i kody',['„Stany minimalne”: minimum (czerwony) i ostrzeżenie (pomarańczowy) dla każdego magazynu.','Kody zwrotu InPost: wpisz w polu kodów (każdy w nowej linii). Wolny kod trafi do pracownika, który o niego poprosi.']],
+  ['Praca w terenie',['Jeśli też jeździsz w teren – Trasa i wizyty działają jak u pracownika, a „Paczka zeszła” jest w Twoim magazynie terenowym.']]],
+ zarzad:[['Rolka',['Przewijaj karty palcem w górę i w dół – każda karta to jedna informacja.','Zielone = w porządku, czerwone lub pomarańczowe = wymaga uwagi.']],
+  ['Pytania do Claude',['Naciśnij „Kopiuj dane dla Claude”.','Otwórz swojego Claude, wklej dane i zadaj pytanie, np. „Które automaty mają przeglądy po terminie?”.']]]};
+function rysujInstr(){var l=INSTR[ROLA]||INSTR.pracownik;$('instrOut').innerHTML=l.map(function(s,i){return '<details'+(i===0?' open':'')+'><summary>'+esc(s[0])+'</summary><ol>'+s[1].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></details>'}).join('')}
+var ROLKA=store.get('zt_rolka',null);
+function pobierzRolke(){rysujRolke();if(!navigator.onLine)return;$('rkInfo').textContent='Pobieranie…';
+  try{google.script.run.withSuccessHandler(function(d){ROLKA=d;store.set('zt_rolka',d);rysujRolke()}).withFailureHandler(function(e){$('rkInfo').textContent=(e&&e.message)||'Nie udało się pobrać.'}).rolkaDane(PIN)}catch(e){}}
+function rysujRolke(){if(!ROLKA){$('rkOut').innerHTML='';return}$('rkInfo').textContent='Stan na '+ROLKA.stan+' · przewiń w dół';
+  $('rkOut').innerHTML=ROLKA.karty.map(function(k,i){return '<div class="rk '+esc(k.ton)+'"><small style="color:var(--mute)">'+(i+1)+' / '+ROLKA.karty.length+'</small><h2 style="margin:6px 0 0">'+esc(k.tytul)+'</h2><div class="big">'+esc(k.duza)+'</div><div style="color:var(--mute)">'+esc(k.podpis)+'</div>'+(k.lista.length?'<ul>'+k.lista.slice(0,8).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+(k.lista.length>8?'<li>…i jeszcze '+(k.lista.length-8)+'</li>':'')+'</ul>':'')+'</div>'}).join('')}
+$('rkOdswiez').addEventListener('click',pobierzRolke);
+$('rkKopiuj').addEventListener('click',function(){if(!ROLKA)return;var t=ROLKA.tekst+'\n\nOdpowiadaj krótko, samymi faktami na podstawie tych danych.';
+  (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('rkInfo').textContent='Skopiowano ✓ Wklej w rozmowie z Claude i zadaj pytanie.'}).catch(function(){prompt('Skopiuj tekst:',t)})});
+
 /* ===================== PIN, trasa i wizyty ===================== */
 var PIN=store.get('zt_pin',''), IMIE=store.get('zt_imie',''), ROLA=store.get('zt_rola','pracownik');
 var DANE=store.get('zt_dane',null);          // ostatnia odpowiedź danePracownika (do pracy bez zasięgu)
@@ -658,15 +740,25 @@ $('wyloguj').addEventListener('click',function(){
 });
 function startPoLogowaniu(){
   setTimeout(function(){try{synchAwarie()}catch(e){}},500);
-  $('navPacz').textContent=ROLA==='magazynier'?'Magazyn':'Moje paczki';
-  $('kto').textContent=IMIE;$('prac').value=IMIE;store.set('zt_prac',IMIE);$('prac').readOnly=true;
+  $('navPacz').textContent=ROLA==='magazynier'?'Magazyn':'Paczki';
+  $('rolaChip').textContent={pracownik:'Pracownik',magazynier:'Magazynier',zarzad:'Zarząd'}[ROLA]||'';
+  $('kto').textContent=IMIE;
+  if(ROLA==='zarzad'){ustawWidok('rolka');return}$('prac').value=IMIE;store.set('zt_prac',IMIE);$('prac').readOnly=true;
   ustawWidok(widok);pobierzTrase();synchWizyty();
 }
 
 /* --- widoki: trasa / zgłoszenia --- */
 function ustawWidok(w){
-  widok=w==='zgl'?'zgl':w==='pacz'?'pacz':'trasa';store.set('zt_widok',widok);
-  document.querySelectorAll('#nav .tog').forEach(function(x){x.classList.toggle('on',x.dataset.w===widok)});
+  if(ROLA==='zarzad')w='rolka';
+  widok=['zgl','pacz','wiecej','stat','instr','rolka'].indexOf(w)>=0?w:'trasa';store.set('zt_widok',widok==='rolka'?'trasa':widok);
+  var navW=widok==='stat'||widok==='instr'?'wiecej':widok;
+  document.querySelectorAll('#nav .tog').forEach(function(x){x.classList.toggle('on',x.dataset.w===navW)});
+  $('nav').hidden=ROLA==='zarzad';
+  var ex=widok==='wiecej'||widok==='stat'||widok==='instr'||widok==='rolka';
+  $('wiecejBox').hidden=widok!=='wiecej';$('statBox').hidden=widok!=='stat';$('instrBox').hidden=widok!=='instr';$('rolkaBox').hidden=widok!=='rolka';
+  if(ex){$('awBox').hidden=true;$('paczBox').hidden=true;$('trasaBox').hidden=true;$('wizBox').hidden=true;['modeCard','kimCard','towCard','listCard','kodBox'].forEach(function(id){$(id).hidden=true});
+    $('h1').textContent={wiecej:'Więcej',stat:'Statystyki',instr:'Instrukcje',rolka:'Rolka'}[widok];
+    if(widok==='stat')rysujStat(true);if(widok==='instr')rysujInstr();if(widok==='rolka')pobierzRolke();return}
   var t=widok==='trasa',pz=widok==='pacz';
   $('awBox').hidden=true;$('paczBox').hidden=!pz;
   $('trasaBox').hidden=!t||!!wiz;$('wizBox').hidden=!t||!wiz;
@@ -712,7 +804,9 @@ function rysujTrase(info){
   var hm=function(m){m=Math.round(m);return Math.floor(m/60)+' h '+(m%60?m%60+' min':'')};
   $('trasaInfo').textContent=info||(('Dane z '+plDate(DANE.dzis)+'.')+(t.czas?' Plan na ok. '+hm(t.czas)+': przy automatach '+hm(t.praca)+', dojazd '+hm(t.dojazd)+', pakowanie '+t.pakowanie+' min.'+(t.pominiete&&t.pominiete.length?' Nie zmieściły się: '+t.pominiete.join(', ')+'.':''):''));
   var naTrasie=t.automaty.map(function(n){return byNum[n]}).filter(Boolean);
-  $('trasaHead').textContent=naTrasie.length?'Podpowiedź na dziś: kierunek '+t.kierunek:'Dziś nic pilnego';
+  $('trasaHead').textContent=naTrasie.length?'Trasa na dziś: '+t.kierunek:'Dziś nic pilnego';
+  var pil=naTrasie.filter(function(a){return (a.zadania||[]).some(function(z){return z.zostalo<=0})||(a.awarie||[]).length}).length;
+  $('trasaKpi').innerHTML=naTrasie.length?'<div><b>'+(t.czas?Math.floor(t.czas/60)+' h '+('0'+t.czas%60).slice(-2):'–')+'</b><span>plan dnia</span></div><div><b>'+naTrasie.length+'</b><span>automatów</span></div><div><b'+(pil?' style="color:var(--err)"':'')+'>'+pil+'</b><span>pilne</span></div>':'';
   $('trasaList').innerHTML=naTrasie.length?naTrasie.map(function(a){return karta(a,true)}).join(''):'<p class="empty">Żaden automat nie wymaga dziś wizyty. Możesz wybrać automat z pełnej listy.</p>';
   var reszta=DANE.automaty.filter(function(a){return t.automaty.indexOf(a.numer)<0}).sort(function(x,y){return y.pilnosc-x.pilnosc});
   $('wszystkieBtn').textContent=(pokazWszystkie?'Ukryj':'Pokaż')+' pozostałe automaty ('+reszta.length+')';
