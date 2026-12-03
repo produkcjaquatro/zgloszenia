@@ -230,6 +230,11 @@ body.rkFull .rolka,body.rkFull .rk{height:calc(100dvh - 58px - 112px - env(safe-
 body.rkFull.rkSolo .rolka,body.rkFull.rkSolo .rk{height:calc(100dvh - 58px - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
 body.rkFull main{padding-bottom:0}
 body.rkFull #inst{display:none!important}
+.akc{border:1px solid #c7d7f3;background:#f7faff;border-radius:12px;padding:12px;margin-top:8px}.akc p{margin:6px 0;font-size:15px}.akc a{font-weight:600;color:var(--ac)}
+.akT{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.akT small{color:var(--err);font-weight:700}
+.dosyp.two{grid-template-columns:1fr 1fr}
+.wzA{display:block;width:100%;text-align:left;border:1px solid #e3e7ec;background:#fff;border-radius:12px;padding:12px;margin-top:8px;font:inherit;color:var(--ink)}.wzA small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.wzP{border-bottom:1px solid #eef0f3}.wzD{padding:0 0 12px}
 </style>
 </head>
 <body>
@@ -263,6 +268,8 @@ body.rkFull #inst{display:none!important}
       <div id="wizMomaPot" hidden style="margin-top:10px"><p class="hint" style="margin:0 0 8px">Każda zmiana towaru musi być wpisana w MOMA.</p><div class="dosyp"><button type="button" data-moma="tak">✓ Operacja w MOMA wykonana</button><button type="button" data-moma="pozniej">Zrobię w MOMA później – brak zasięgu</button></div></div></div>
     <div id="wizZadBox"><label>Do zrobienia przy tej wizycie</label>
     <div id="wizZad"></div></div>
+    <div id="wizAkBox" hidden style="margin-top:14px"><label>Akcje specjalne</label><div id="wizAk"></div></div>
+    <div id="wizPopBox" hidden style="margin-top:14px"><label>Do poprawy po kontroli</label><div id="wizPop"></div></div>
     <label for="wizUw">Uwagi</label><textarea id="wizUw" placeholder="np. co było nie tak, co zostało zrobione"></textarea>
     <label for="wizFoto">Zdjęcie po obsłudze (obowiązkowe)</label>
     <input id="wizFoto" type="file" accept="image/*" capture="environment">
@@ -287,7 +294,13 @@ body.rkFull #inst{display:none!important}
   </section>
   <section class="card" id="wiecejBox" hidden>
     <div class="prof"><div class="avatar big" id="avatar2"></div><div><b id="kto"></b><div><span class="chip" id="rolaChip"></span></div></div><button type="button" id="wyloguj" hidden>Wyloguj</button></div>
-    <div class="menuL"><button type="button" data-go="rolka" hidden>Podgląd dla zarządu <span>›</span></button><button type="button" data-go="stat">Statystyki <span>›</span></button><button type="button" data-go="instr">Instrukcje <span>›</span></button><button type="button" data-go="aw">Zgłoś usterkę <span>›</span></button><button type="button" data-go="wyl">Wyloguj <span>›</span></button></div>
+    <div class="menuL"><button type="button" data-go="wizyt" hidden>Wizytacja (kontrola) <span>›</span></button><button type="button" data-go="rolka" hidden>Podgląd dla zarządu <span>›</span></button><button type="button" data-go="stat">Statystyki <span>›</span></button><button type="button" data-go="instr">Instrukcje <span>›</span></button><button type="button" data-go="aw">Zgłoś usterkę <span>›</span></button><button type="button" data-go="wyl">Wyloguj <span>›</span></button></div>
+  </section>
+  <section class="card" id="wizytBox" hidden>
+    <div id="wzWybor"><p class="hint" style="margin-top:0">Wybierz automat do kontroli. Wynik zobaczy tylko kierownik w panelu.</p><input id="wzSzukaj" placeholder="Szukaj: numer lub miejsce" autocomplete="off"><div id="wzLista" style="margin-top:8px"></div><p class="hint" id="wzInfo"></p></div>
+    <div id="wzForm" hidden><h2 id="wzHead"></h2><p class="hint" id="wzOst" style="margin-top:0"></p><div id="wzPunkty"></div>
+      <label for="wzUw">Uwagi ogólne</label><textarea id="wzUw" placeholder="np. ogólne wrażenie, rozmowa z klientem"></textarea>
+      <button type="button" class="btn" id="wzZapisz">Zapisz wizytację</button><button type="button" class="btn sec" id="wzWroc">Wróć do listy</button><div id="wzOut" style="margin-top:12px"></div></div>
   </section>
   <section class="card" id="statBox" hidden>
     <h2>Statystyki</h2>
@@ -517,7 +530,7 @@ $('add').addEventListener('click',function(){
 /* --- wysyłka z kolejką offline --- */
 function out(t,k){$('out').innerHTML=t?'<div class="msg '+k+'">'+esc(t)+'</div>':''}
 function pokazKolejke(){
-  var nq=kolejka.length+(typeof PACZQ!=='undefined'?PACZQ.length:0)+(window.__wizN||0)+(window.__awN||0);$('queue').textContent=nq?'Czeka na wysłanie: '+nq:'Wszystko wysłane';
+  var nq=kolejka.length+(typeof PACZQ!=='undefined'?PACZQ.length:0)+(window.__wizN||0)+(window.__awN||0)+(window.__wztN||0);$('queue').textContent=nq?'Czeka na wysłanie: '+nq:'Wszystko wysłane';
   var on=navigator.onLine;$('net').innerHTML='<span class="dot'+(on?'':' off')+'"></span>'+(on?'Online':'Brak zasięgu');
 }
 $('send').addEventListener('click',function(){
@@ -780,7 +793,7 @@ $('paczOdswiez').addEventListener('click',pobierzPaczki);
 
 /* ===================== Więcej: statystyki, instrukcje, Rolka ===================== */
 document.querySelectorAll('#wiecejBox [data-go]').forEach(function(b){b.addEventListener('click',function(){var g=b.dataset.go;
-  if(g==='stat'||g==='instr'||g==='rolka')ustawWidok(g);else if(g==='aw')otworzAwarie('');else if(g==='wyl')$('wyloguj').click()})});
+  if(g==='stat'||g==='instr'||g==='rolka'||g==='wizyt')ustawWidok(g);else if(g==='aw')otworzAwarie('');else if(g==='wyl')$('wyloguj').click()})});
 function okres(v){var d=new Date(),iso=function(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)};
   if(v==='m0')return [iso(new Date(d.getFullYear(),d.getMonth(),1)),iso(d)];if(v==='m1')return [iso(new Date(d.getFullYear(),d.getMonth()-1,1)),iso(new Date(d.getFullYear(),d.getMonth(),0))];
   if(v==='d30'){var a=new Date(d);a.setDate(a.getDate()-30);return [iso(a),iso(d)]}return ['','']}
@@ -800,7 +813,7 @@ function rysujStat(pobierz){
 $('stOkres').addEventListener('change',function(){rysujStat(true)});$('stMag').addEventListener('change',function(){rysujStat(false)});
 var INSTR_DOM=[{"f": "trasa", "tytul": "Rozpoczęcie dnia", "kroki": ["Otwórz aplikację i sprawdź „Trasa na dziś” – kolejność automatów i plan dnia.", "Spakuj towar i pełne paczki proszków na trasę.", "Przeczytaj ogłoszenie na górze ekranu, jeśli jest."]}, {"f": "trasa", "tytul": "Wizyta w automacie", "kroki": ["Przy automacie naciśnij „Rozpocznij wizytę”.", "Przejdź checklistę – każdy punkt OK albo Problem. Przy problemie opisz go w uwagach.", "Jeśli aplikacja pokazuje mycie albo przegląd – wykonaj i odhacz wszystkie czynności.", "Jeśli dokładałeś lub zabierałeś towar – od razu wykonaj odpowiednią operację w aplikacji MOMA i potwierdź to w Quatro Planer. Bez zasięgu zaznacz „Zrobię w MOMA później” i uzupełnij przy pierwszej okazji.", "Zrób zdjęcie i naciśnij „Zapisz wizytę”. Bez zasięgu wizyta wyśle się sama później."]}, {"f": "trasa", "tytul": "Proszki w kawomacie", "kroki": ["Proszki dosypujesz wtedy, kiedy trzeba – nie przy każdej wizycie.", "Jeśli dosypujesz – zawsze do pełna.", "Przy zapisie wizyty zaznacz: „Dosypałem do pełna”, „Nie dosypywałem” albo „Dosypałem, ale nie do pełna – zabrakło produktu”."]}, {"f": "trasa", "tytul": "Usterka", "kroki": ["Naciśnij „Zgłoś usterkę” przy automacie albo w menu Więcej.", "Wybierz rodzaj, opisz krótko i dodaj zdjęcie. Kierownik dostanie wiadomość.", "Po naprawie odhacz „Usterka usunięta” przy następnej wizycie."]}, {"f": "paczki", "tytul": "Paczka zeszła", "kroki": ["Gdy paczka proszku jest pusta: Paczki → „Paczka zeszła”.", "Wybierz produkt i automat, przy którym paczka się skończyła.", "Jeśli korzystasz z kilku magazynów – wybierz, z którego wziąłeś paczkę.", "Wpisuj od razu – nie zbieraj na koniec dnia."]}, {"f": "paczki", "tytul": "Strata i utylizacja paczek", "kroki": ["Rozsypane lub zmarnowane: „Strata” – podaj, ile procent paczki się zmarnowało, i powód (100% = cała paczka).", "Przeterminowane lub uszkodzone pełne paczki: „Utylizacja” z powodem."]}, {"f": "straty", "tytul": "Strata towaru z automatu", "kroki": ["Straty → „Strata towaru”, wybierz lokalizację i numer automatu.", "Dodaj każdy towar: przyczyna (przeterminowany/uszkodzony), termin ważności z opakowania, ilość.", "Naciśnij „Wyślij zgłoszenie”. Kierownik zaakceptuje je w panelu."]}, {"f": "straty", "tytul": "Zwrot towaru i kod nadania", "kroki": ["Straty → „Zwrot do magazynu”, wpisz towar tak samo jak przy stracie.", "Potrzebujesz kodu do paczki – naciśnij „Poproś o kod nadania”. Kod pojawi się w aplikacji."]}, {"f": "magazyn", "tytul": "Przyjęcie dostawy", "kroki": ["Magazyn → wybierz „Magazyn główny” → „Przyjęcie”.", "Przelicz paczki dwa razy i wpisz liczby. Dokument dostaje numer PZ."]}, {"f": "magazyn", "tytul": "Wydanie do terenu i zwrot", "kroki": ["„Przekazanie”: wybierz magazyn terenowy i liczby paczek – numer PR.", "„Zwrot”: wpisz dopiero, gdy paczki fizycznie wróciły – numer ZW.", "Wydawaj najpierw paczki z najkrótszą datą ważności."]}, {"f": "magazyn", "tytul": "Utylizacja i różnice", "kroki": ["Uszkodzone lub przeterminowane: „Utylizacja” z powodem.", "Różnic na półkach nie poprawiaj sam – zgłoś kierownikowi."]}, {"f": "magazyn", "tytul": "Stany minimalne i kody zwrotu", "kroki": ["„Stany minimalne”: minimum (czerwony) i ostrzeżenie (pomarańczowy) dla każdego magazynu.", "Kody zwrotu InPost wpisz w polu kodów (każdy w nowej linii). Wolny kod trafi do pracownika, który o niego poprosi."]}, {"f": "rolka", "tytul": "Rolka", "kroki": ["Przewijaj karty palcem w górę i w dół – każda karta to jedna informacja.", "Zielone = w porządku, czerwone lub pomarańczowe = wymaga uwagi."]}, {"f": "rolka", "tytul": "Pytania do Claude", "kroki": ["Naciśnij „Kopiuj dane dla Claude”.", "Otwórz swojego Claude, wklej dane i zadaj pytanie, np. „Które automaty mają przeglądy po terminie?”."]}];
 var PROC=store.get('zt_proc',null);
-var FUN_NAZWY={wszyscy:'Dla wszystkich',trasa:'Serwis automatów',paczki:'Proszki w trasie',magazyn:'Magazynier',straty:'Straty i zwroty towaru',rolka:'Podgląd dla zarządu'};
+var FUN_NAZWY={wizytacje:'Wizytacje',wszyscy:'Dla wszystkich',trasa:'Serwis automatów',paczki:'Proszki w trasie',magazyn:'Magazynier',straty:'Straty i zwroty towaru',rolka:'Podgląd dla zarządu'};
 function rysujInstr(){var l=PROC||INSTR_DOM.filter(function(x){return x.f==='wszyscy'||ma(x.f)});var grupy=l.map(function(x){return x.f}).filter(function(f,i,a){return a.indexOf(f)===i});var ost='';
   $('instrOut').innerHTML=l.length?l.map(function(s,i){var h='';if(grupy.length>1&&s.f!==ost){ost=s.f;h='<h3 class="instrGr">'+esc(FUN_NAZWY[s.f]||s.f)+'</h3>'}return h+'<details'+(i===0?' open':'')+'><summary>'+esc(s.tytul)+'</summary><ol>'+s.kroki.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></details>'}).join(''):'<p class="hint">Brak instrukcji dla Twoich funkcji.</p>'}
 var ROLKA=store.get('zt_rolka',null);
@@ -853,12 +866,12 @@ function stosujFunkcje(){
   var dost={trasa:ma('trasa'),pacz:ma('paczki')||ma('magazyn'),zgl:ma('straty'),wiecej:true};
   document.querySelectorAll('#nav .tog').forEach(function(x){x.hidden=!dost[x.dataset.w]});
   var g=function(k){return document.querySelector('#wiecejBox [data-go="'+k+'"]')};
-  if(g('rolka'))g('rolka').hidden=!ma('rolka');if(g('stat'))g('stat').hidden=!dost.pacz;if(g('aw'))g('aw').hidden=!ma('trasa')&&!ma('straty');
+  if(g('rolka'))g('rolka').hidden=!ma('rolka');if(g('wizyt'))g('wizyt').hidden=!ma('wizytacje');if(g('stat'))g('stat').hidden=!dost.pacz;if(g('aw'))g('aw').hidden=!ma('trasa')&&!ma('straty');
   $('nav').hidden=tylkoRolka();
 }
 function widokDozwolony(w){if(tylkoRolka())return 'rolka';
-  var ok={trasa:ma('trasa'),pacz:ma('paczki')||ma('magazyn'),zgl:ma('straty'),stat:ma('paczki')||ma('magazyn'),rolka:ma('rolka'),wiecej:true,instr:true};
-  if(ok[w])return w;return ma('trasa')?'trasa':(ma('paczki')||ma('magazyn'))?'pacz':ma('straty')?'zgl':ma('rolka')?'rolka':'wiecej'}
+  var ok={trasa:ma('trasa'),pacz:ma('paczki')||ma('magazyn'),zgl:ma('straty'),stat:ma('paczki')||ma('magazyn'),rolka:ma('rolka'),wizyt:ma('wizytacje'),wiecej:true,instr:true};
+  if(ok[w])return w;return ma('trasa')?'trasa':(ma('paczki')||ma('magazyn'))?'pacz':ma('straty')?'zgl':ma('wizytacje')?'wizyt':ma('rolka')?'rolka':'wiecej'}
 var DANE=store.get('zt_dane',null);          // ostatnia odpowiedź danePracownika (do pracy bez zasięgu)
 var ODWIEDZONE=store.get('zt_odw',{});       // {numer: 'yyyy-mm-dd'} – wizyty zapisane na tym telefonie
 var widok=store.get('zt_widok','trasa'), pokazWszystkie=false, wiz=null;
@@ -911,17 +924,17 @@ function startPoLogowaniu(){
 /* --- widoki: trasa / zgłoszenia --- */
 function ustawWidok(w){
   w=widokDozwolony(w);
-  widok=['zgl','pacz','wiecej','stat','instr','rolka'].indexOf(w)>=0?w:'trasa';store.set('zt_widok',widok==='rolka'&&!tylkoRolka()?'wiecej':widok);
-  var navW=widok==='stat'||widok==='instr'||widok==='rolka'?'wiecej':widok;
+  widok=['zgl','pacz','wiecej','stat','instr','rolka','wizyt'].indexOf(w)>=0?w:'trasa';store.set('zt_widok',widok==='rolka'&&!tylkoRolka()?'wiecej':widok);
+  var navW=widok==='stat'||widok==='instr'||widok==='rolka'||widok==='wizyt'?'wiecej':widok;
   document.querySelectorAll('#nav .tog').forEach(function(x){x.classList.toggle('on',x.dataset.w===navW)});
   $('nav').hidden=tylkoRolka();document.body.classList.toggle('rkFull',widok==='rolka');document.body.classList.toggle('rkSolo',tylkoRolka());
-  var ex=widok==='wiecej'||widok==='stat'||widok==='instr'||widok==='rolka';
-  $('wiecejBox').hidden=widok!=='wiecej';$('statBox').hidden=widok!=='stat';$('instrBox').hidden=widok!=='instr';$('rolkaBox').hidden=widok!=='rolka';
+  var ex=widok==='wiecej'||widok==='stat'||widok==='instr'||widok==='rolka'||widok==='wizyt';
+  $('wiecejBox').hidden=widok!=='wiecej';$('statBox').hidden=widok!=='stat';$('instrBox').hidden=widok!=='instr';$('rolkaBox').hidden=widok!=='rolka';$('wizytBox').hidden=widok!=='wizyt';
   if(ex){$('awBox').hidden=true;$('paczBox').hidden=true;$('trasaBox').hidden=true;$('wizBox').hidden=true;['modeCard','kimCard','towCard','listCard','kodBox'].forEach(function(id){$(id).hidden=true});
-    $('h1').textContent={wiecej:'Więcej',stat:'Statystyki',instr:'Instrukcje',rolka:'Podgląd dla zarządu'}[widok];
-    if(widok==='stat')rysujStat(true);if(widok==='instr')rysujInstr();if(widok==='rolka')pobierzRolke();return}
+    $('h1').textContent={wiecej:'Więcej',stat:'Statystyki',instr:'Instrukcje',rolka:'Podgląd dla zarządu',wizyt:'Wizytacja'}[widok];
+    if(widok==='wizyt')otworzWizytacje();if(widok==='stat')rysujStat(true);if(widok==='instr')rysujInstr();if(widok==='rolka')pobierzRolke();return}
   var t=widok==='trasa',pz=widok==='pacz';
-  $('awBox').hidden=true;$('paczBox').hidden=!pz;
+  $('awBox').hidden=true;$('paczBox').hidden=!pz;$('wizytBox').hidden=true;
   $('trasaBox').hidden=!t||!!wiz;$('wizBox').hidden=!t||!wiz;
   ['modeCard','kimCard','towCard','listCard'].forEach(function(id){$(id).hidden=t||pz});
   $('kodBox').hidden=t||pz||tryb!=='zwrot';
@@ -991,7 +1004,7 @@ function otworzWizyte(num){
   $('wizZadBox').hidden=!zad.length&&!aw.length;
   $('wizZad').innerHTML=zad.map(function(z){var cz=z.czynnosci&&z.czynnosci.length?z.czynnosci:['Wykonano'];return '<div class="przeg'+(z.zostalo<0?' red':'')+'" data-zk="'+esc(z.kod)+'"><b>'+esc(z.nazwa)+'</b> <small>'+(z.zostalo<0?'PO TERMINIE '+(-z.zostalo)+' dni':z.zostalo===0?'termin dziś':'termin za '+z.zostalo+' dni')+'</small>'+cz.map(function(c){return '<label class="zadChk"><input type="checkbox" data-zc="'+esc(z.kod)+'" value="'+esc(c)+'"> <span>'+esc(c)+'</span></label>'}).join('')+'<small class="mute">Odhacz wszystkie czynności, jeśli robisz ten przegląd teraz. Jeśli nie – zostaw puste.</small></div>'}).join('')+
     aw.map(function(x){return '<label class="zadChk red"><input type="checkbox" data-awn="'+esc(x.id)+'"> <span><b>Usterka usunięta: '+esc(x.typ)+'</b>'+(x.opis?' – '+esc(x.opis):'')+(x.komentarz?'<br><small>Biuro: '+esc(x.komentarz)+'</small>':'')+'</span></label>'}).join('');
-  $('wizPelnyBox').hidden=a.typ!=='Kawa';wiz.dos=null;wiz.tow=null;wiz.moma=null;$('wizMomaPot').hidden=true;document.querySelectorAll('[data-dos],[data-tow],[data-moma]').forEach(function(b){b.classList.remove('on')});
+  $('wizPelnyBox').hidden=a.typ!=='Kawa';wiz.dos=null;wiz.tow=null;wiz.moma=null;wiz.ak={};$('wizMomaPot').hidden=true;rysujAkcjeWizyty(a);document.querySelectorAll('[data-dos],[data-tow],[data-moma]').forEach(function(b){b.classList.remove('on')});
   $('wizUw').value='';$('wizFoto').value='';$('wizPrev').innerHTML='';$('wizOut').innerHTML='';$('wizProblem').hidden=true;
   ustawWidok('trasa');window.scrollTo(0,0);
 }
@@ -1019,6 +1032,16 @@ $('wizFoto').addEventListener('change',function(){
   img.src=url;
 });
 document.querySelectorAll('[data-dos]').forEach(function(b){b.addEventListener('click',function(){if(!wiz)return;wiz.dos=b.dataset.dos;document.querySelectorAll('[data-dos]').forEach(function(x){x.classList.toggle('on',x===b)});if(wiz.dos!=='brak'&&wiz.tow!=='tak')ustawTow('tak')})});
+function rysujAkcjeWizyty(a){
+  var ak=a.akcje||[],pp=a.poprawki||[];
+  $('wizAkBox').hidden=!ak.length;$('wizPopBox').hidden=!pp.length;
+  $('wizAk').innerHTML=ak.map(function(x){var id=esc(x.id);return '<div class="akc"><div class="akT"><b>'+esc(x.nazwa)+'</b>'+(x.termin?'<small>do '+esc(x.termin.slice(8,10)+'.'+x.termin.slice(5,7))+'</small>':'')+'</div>'+(x.instrukcja?'<p>'+esc(x.instrukcja)+'</p>':'')+(x.zalacznik?'<a href="'+esc(x.zalacznik)+'" target="_blank" rel="noopener">Otwórz załącznik (np. cennik)</a>':'')+
+    x.kroki.map(function(k){return '<label class="zadChk"><input type="checkbox" data-akk="'+id+'" value="'+esc(k)+'"> <span>'+esc(k)+'</span></label>'}).join('')+
+    (x.zdjecie?'<p class="hint">Na zdjęciu z wizyty pokaż efekt akcji.</p>':'')+
+    '<div class="dosyp two" style="margin-top:8px"><button type="button" data-akw="'+id+'" data-v="1">Wykonano</button><button type="button" data-akw="'+id+'" data-v="0">Nie wykonano</button></div><input id="akp_'+id+'" placeholder="Dlaczego nie wykonano? (np. brak folii)" hidden style="margin-top:8px"></div>'}).join('');
+  $('wizPop').innerHTML=pp.map(function(x){return '<label class="zadChk red"><input type="checkbox" data-popk="'+esc(x.id)+'"> <span><b>Poprawione: '+esc(x.punkt)+'</b>'+(x.uwaga?' – '+esc(x.uwaga):'')+(x.foto?' · <a href="'+esc(x.foto)+'" target="_blank" rel="noopener">zdjęcie z kontroli</a>':'')+'</span></label>'}).join('');
+}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-akw]');if(!b||!wiz)return;var id=b.dataset.akw,v=b.dataset.v==='1';wiz.ak[id]={v:v};document.querySelectorAll('[data-akw="'+id+'"]').forEach(function(x){x.classList.toggle('on',x===b)});var p=$('akp_'+id);if(p){p.hidden=v;if(!v)p.focus()}});
 function ustawTow(v){wiz.tow=v;document.querySelectorAll('[data-tow]').forEach(function(x){x.classList.toggle('on',x.dataset.tow===v)});$('wizMomaPot').hidden=v!=='tak';if(v!=='tak'){wiz.moma=null;document.querySelectorAll('[data-moma]').forEach(function(x){x.classList.remove('on')})}}
 document.querySelectorAll('[data-tow]').forEach(function(b){b.addEventListener('click',function(){if(wiz)ustawTow(b.dataset.tow)})});
 document.querySelectorAll('[data-moma]').forEach(function(b){b.addEventListener('click',function(){if(!wiz)return;wiz.moma=b.dataset.moma;document.querySelectorAll('[data-moma]').forEach(function(x){x.classList.toggle('on',x===b)})})});
@@ -1029,6 +1052,8 @@ $('wizZapisz').addEventListener('click',function(){
   var bad=items.some(function(t,i){return !wiz.lista[i]});
   if(bad&&!$('wizUw').value.trim()){$('wizOut').innerHTML='<div class="msg err">Opisz problem w uwagach.</div>';$('wizUw').focus();return}
   if(wiz.a.typ==='Kawa'&&!wiz.dos){$('wizOut').innerHTML='<div class="msg err">Zaznacz, czy dosypywałeś proszki do kawomatu.</div>';$('wizPelnyBox').scrollIntoView({block:'center'});return}
+  var akE=(wiz.a.akcje||[]).map(function(x){var d=wiz.ak[x.id];if(!d)return 'Zaznacz, czy wykonałeś akcję „'+x.nazwa+'”.';var all=document.querySelectorAll('[data-akk="'+x.id+'"]'),on=[].filter.call(all,function(c){return c.checked});if(d.v&&on.length<all.length)return 'Akcja „'+x.nazwa+'”: odhacz wszystkie kroki.';if(!d.v&&!(($('akp_'+x.id)||{}).value||'').trim())return 'Akcja „'+x.nazwa+'”: wpisz, dlaczego nie wykonano.';return ''}).filter(String);
+  if(akE.length){$('wizOut').innerHTML='<div class="msg err">'+esc(akE[0])+'</div>';$('wizAkBox').scrollIntoView({block:'center'});return}
   if(!wiz.tow){$('wizOut').innerHTML='<div class="msg err">Zaznacz, czy dokładałeś lub zabierałeś towar.</div>';$('wizMomaBox').scrollIntoView({block:'center'});return}
   if(wiz.tow==='tak'&&!wiz.moma){$('wizOut').innerHTML='<div class="msg err">Potwierdź operację w aplikacji MOMA.</div>';$('wizMomaBox').scrollIntoView({block:'center'});return}
   if(!wiz.foto){$('wizOut').innerHTML='<div class="msg err">Zrób zdjęcie na potwierdzenie wizyty.</div>';return}
@@ -1038,7 +1063,7 @@ $('wizZapisz').addEventListener('click',function(){
   if(niepelne.length){$('wizOut').innerHTML='<div class="msg err">'+esc(niepelne.join(', '))+': odhacz wszystkie czynności albo żadnej (przegląd zostanie na następną wizytę).</div>';return}document.querySelectorAll('#wizZad [data-awn]').forEach(function(c){if(c.checked)awn.push(c.dataset.awn)});
   var lista={};items.forEach(function(t,i){lista[t]=!!wiz.lista[i]});
   var d=new Date(),rodzaj=zad.length?zad.map(function(z){return z==='P1'?'Mycie i dezynfekcja':z==='P3'||z==='P4'?'Przegląd techniczny '+z:z}).join(' + '):'Serwis bieżący';
-  var w={id:uid(),automat:wiz.a.numer,data:dzisIso(),godzina:('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2),rodzaj:rodzaj+(awn.length?' + naprawa':''),start:wiz.start,awarie:awn,czynnosci:czyn,lista:lista,pelny:wiz.a.typ==='Kawa'?wiz.dos:true,moma:wiz.tow==='tak'?wiz.moma:'nie',uwagi:$('wizUw').value.trim(),zadania:zad,zdjecie:{dane:wiz.foto,typ:'image/jpeg'}};
+  var w={id:uid(),automat:wiz.a.numer,data:dzisIso(),godzina:('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2),rodzaj:rodzaj+(awn.length?' + naprawa':''),start:wiz.start,awarie:awn,czynnosci:czyn,lista:lista,pelny:wiz.a.typ==='Kawa'?wiz.dos:true,akcje:(wiz.a.akcje||[]).map(function(x){var d=wiz.ak[x.id]||{};return {id:x.id,wykonano:!!d.v,powod:d.v?'':(($('akp_'+x.id)||{}).value||'').trim(),kroki:[].filter.call(document.querySelectorAll('[data-akk="'+x.id+'"]'),function(c){return c.checked}).map(function(c){return c.value})}}),poprawki:[].filter.call(document.querySelectorAll('[data-popk]'),function(c){return c.checked}).map(function(c){return c.dataset.popk}),moma:wiz.tow==='tak'?wiz.moma:'nie',uwagi:$('wizUw').value.trim(),zadania:zad,zdjecie:{dane:wiz.foto,typ:'image/jpeg'}};
   dodajDoKolejkiWizyt(w,function(ok){
     if(!ok){$('wizOut').innerHTML='<div class="msg err">Telefon nie ma miejsca na zapis zdjęcia. Usuń stare zdjęcia z telefonu i spróbuj ponownie.</div>';return}
     ODWIEDZONE[wiz.a.numer]=dzisIso();store.set('zt_odw',ODWIEDZONE);
@@ -1050,7 +1075,7 @@ $('wizZapisz').addEventListener('click',function(){
 var idb=null;
 function bazaWizyt(cb){
   if(idb)return cb(idb);
-  try{var r=indexedDB.open('zgloszenia',2);r.onupgradeneeded=function(){var d=r.result;if(!d.objectStoreNames.contains('wizyty'))d.createObjectStore('wizyty',{keyPath:'id'});if(!d.objectStoreNames.contains('awarie'))d.createObjectStore('awarie',{keyPath:'id'})};
+  try{var r=indexedDB.open('zgloszenia',3);r.onupgradeneeded=function(){var d=r.result;if(!d.objectStoreNames.contains('wizyty'))d.createObjectStore('wizyty',{keyPath:'id'});if(!d.objectStoreNames.contains('awarie'))d.createObjectStore('awarie',{keyPath:'id'});if(!d.objectStoreNames.contains('wizytacje'))d.createObjectStore('wizytacje',{keyPath:'id'})};
     r.onsuccess=function(){idb=r.result;cb(idb)};r.onerror=function(){cb(null)}}catch(e){cb(null)}
 }
 function dodajDoKolejkiWizyt(w,cb){bazaWizyt(function(db){if(!db)return cb(false);var t=db.transaction('wizyty','readwrite');t.objectStore('wizyty').put(w);t.oncomplete=function(){cb(true)};t.onerror=function(){cb(false)}})}
@@ -1100,6 +1125,38 @@ $('awWyslij').addEventListener('click',function(){
     var t=db.transaction('awarie','readwrite');t.objectStore('awarie').put(x);
     t.oncomplete=function(){zamknijAwarie();$('trasaInfo').textContent='Usterka zapisana w telefonie. Wysyłanie…';synchAwarie()}});
 });
+/* ===================== Wizytacja (kontrola) ===================== */
+var WZ=store.get('zt_wizd',null),wzA=null,wzWyn={};
+function otworzWizytacje(){$('wzForm').hidden=true;$('wzWybor').hidden=false;$('wzOut').innerHTML='';rysujWzListe();
+  if(!navigator.onLine){$('wzInfo').textContent=WZ?'Brak zasięgu – lista zapisana w telefonie.':'Brak zasięgu.';return}
+  $('wzInfo').textContent='Pobieranie listy…';
+  try{google.script.run.withSuccessHandler(function(d){WZ=d;store.set('zt_wizd',d);$('wzInfo').textContent='';rysujWzListe()}).withFailureHandler(function(e){$('wzInfo').textContent=(e&&e.message)||'Nie udało się pobrać.'}).daneWizytacji(PIN)}catch(e){}}
+function rysujWzListe(){if(!WZ){$('wzLista').innerHTML='';return}var q=norm($('wzSzukaj').value||''),reg={KRA:'Małopolska',LOD:'Łódź',WAW:'Warszawa'},gr={};
+  WZ.automaty.filter(function(a){return !q||norm(a.numer+' '+a.lokalizacja).indexOf(q)>=0}).forEach(function(a){(gr[a.region]=gr[a.region]||[]).push(a)});
+  $('wzLista').innerHTML=Object.keys(gr).map(function(r){return '<h3 class="instrGr">'+esc(reg[r]||r)+'</h3>'+gr[r].map(function(a){return '<button type="button" class="wzA" data-wza="'+esc(a.numer)+'"><b>'+esc(a.numer)+'</b> '+esc(a.lokalizacja)+'<small>'+esc(a.typ)+(a.ostatnia?' · ostatnia wizyta '+esc(String(a.ostatnia).slice(0,10))+(a.serwisant?' ('+esc(a.serwisant)+')':''):' · brak wizyt')+'</small></button>'}).join('')}).join('')||'<p class="hint">Brak automatów.</p>'}
+$('wzSzukaj').addEventListener('input',rysujWzListe);
+$('wzLista').addEventListener('click',function(e){var b=e.target.closest('[data-wza]');if(!b)return;wzA=WZ.automaty.filter(function(a){return a.numer===b.dataset.wza})[0];if(!wzA)return;wzWyn={};
+  var pk=(WZ.punkty[wzA.typ]||[]);$('wzHead').textContent=wzA.numer+' '+wzA.lokalizacja;$('wzOst').textContent=wzA.ostatnia?'Ostatnia wizyta: '+String(wzA.ostatnia).slice(0,16)+(wzA.serwisant?' · '+wzA.serwisant:''):'Brak zapisanych wizyt.';
+  $('wzPunkty').innerHTML=pk.map(function(t,i){return '<div class="wzP" data-i="'+i+'"><div class="chk"><span>'+esc(t)+'</span><div class="yn"><button type="button" data-wzv="1" data-i="'+i+'">OK</button><button type="button" data-wzv="0" data-i="'+i+'">Do poprawy</button></div></div><div class="wzD" hidden><textarea data-wzu="'+i+'" placeholder="Co jest do poprawy?"></textarea><label style="margin-top:6px">Zdjęcie (zalecane)</label><input type="file" accept="image/*" capture="environment" data-wzf="'+i+'"><div class="wzPrev" id="wzPrev'+i+'"></div></div></div>'}).join('');
+  $('wzUw').value='';$('wzOut').innerHTML='';$('wzWybor').hidden=true;$('wzForm').hidden=false;window.scrollTo(0,0)});
+$('wzPunkty').addEventListener('click',function(e){var b=e.target.closest('[data-wzv]');if(!b)return;var i=b.dataset.i,v=b.dataset.wzv==='1';wzWyn[i]=wzWyn[i]||{};wzWyn[i].ok=v;
+  b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);x.classList.toggle('bad',x===b&&!v)});b.closest('.wzP').querySelector('.wzD').hidden=v});
+$('wzPunkty').addEventListener('change',function(e){var f=e.target.closest('[data-wzf]');if(!f||!f.files[0])return;var i=f.dataset.wzf,img=new Image(),url=URL.createObjectURL(f.files[0]);
+  img.onload=function(){var m=1400,s=Math.min(1,m/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);var d=c.toDataURL('image/jpeg',0.7);URL.revokeObjectURL(url);wzWyn[i]=wzWyn[i]||{};wzWyn[i].foto=d.split(',')[1];$('wzPrev'+i).innerHTML='<img src="'+d+'" alt="" style="width:100%;border-radius:10px;margin-top:8px">'};img.src=url});
+$('wzWroc').addEventListener('click',function(){otworzWizytacje()});
+$('wzZapisz').addEventListener('click',function(){if(!wzA)return;var pk=WZ.punkty[wzA.typ]||[];
+  for(var i=0;i<pk.length;i++){var w=wzWyn[i];if(!w||w.ok===undefined){$('wzOut').innerHTML='<div class="msg err">Oceń wszystkie punkty (OK albo Do poprawy).</div>';return}
+    if(!w.ok&&!((document.querySelector('[data-wzu="'+i+'"]')||{}).value||'').trim()){$('wzOut').innerHTML='<div class="msg err">Opisz, co jest do poprawy: '+esc(pk[i])+'.</div>';return}}
+  var x={id:uid(),automat:wzA.numer,uwagi:$('wzUw').value.trim(),wyniki:pk.map(function(t,i){var w=wzWyn[i];return {punkt:t,ok:!!w.ok,uwaga:w.ok?'':(document.querySelector('[data-wzu="'+i+'"]').value||'').trim(),zdjecie:w.foto?{dane:w.foto,typ:'image/jpeg'}:null}})};
+  var ok=x.wyniki.filter(function(w){return w.ok}).length,oc=Math.round(ok/x.wyniki.length*100);
+  bazaWizyt(function(db){if(!db){$('wzOut').innerHTML='<div class="msg err">Nie udało się zapisać w telefonie.</div>';return}
+    var t=db.transaction('wizytacje','readwrite');t.objectStore('wizytacje').put(x);t.oncomplete=function(){$('wzOut').innerHTML='<div class="msg ok">Zapisano ✓ Ocena '+oc+'%'+(ok<x.wyniki.length?' · do poprawy: '+(x.wyniki.length-ok)+' (pracownik zobaczy je przy następnej wizycie)':'')+'</div>';wzA=null;$('wzForm').hidden=true;$('wzWybor').hidden=false;synchWizytacje()}})});
+var wztTrwa=false;
+function synchWizytacje(){bazaWizyt(function(db){if(!db||!db.objectStoreNames.contains('wizytacje'))return;var q=db.transaction('wizytacje','readonly').objectStore('wizytacje').getAll();q.onsuccess=function(){
+  var l=q.result||[];window.__wztN=l.length;pokazKolejke();if(wztTrwa||!l.length||!PIN||!navigator.onLine)return;wztTrwa=true;var x=l[0],k=setTimeout(function(){wztTrwa=false},90000);
+  try{google.script.run.withSuccessHandler(function(){clearTimeout(k);wztTrwa=false;db.transaction('wizytacje','readwrite').objectStore('wizytacje').delete(x.id);setTimeout(synchWizytacje,400)})
+    .withFailureHandler(function(e){clearTimeout(k);wztTrwa=false;if(e&&e.serwer&&!/PIN/.test(e.message||'')){db.transaction('wizytacje','readwrite').objectStore('wizytacje').delete(x.id);$('wzInfo').textContent='Wizytacja odrzucona: '+(e.message||'')}}).zapiszWizytacje(PIN,x)}catch(er){wztTrwa=false}}})}
+window.addEventListener('online',synchWizytacje);setInterval(synchWizytacje,30000);setTimeout(synchWizytacje,2000);
 var awTrwa=false;
 function synchAwarie(){
   bazaWizyt(function(db){if(!db)return;var q=db.transaction('awarie','readonly').objectStore('awarie').getAll();q.onsuccess=function(){
