@@ -172,6 +172,64 @@ input,textarea,select{background:#fff;border-color:#d9dee5;border-radius:10px;mi
 .rItem.czeka{background:#fff8eb;border-radius:8px;padding:9px 10px;border:1px dashed #e7c27a;margin-bottom:6px}
 .rItem.odrz{background:#fdecec;border-radius:8px;padding:9px 10px;border:1px solid #f0b4b4;color:var(--err);margin-bottom:6px}
 .rItem .lnk{border:0;background:none;color:var(--ac);font:inherit;font-weight:650;padding:4px 0}
+
+/* ===== Rolka zarządu ===== */
+#rolkaBox{position:relative;margin:-14px -12px 0}
+.rolka{height:calc(100dvh - 58px - env(safe-area-inset-top));overflow-y:auto;scroll-snap-type:y mandatory;border-radius:0;scrollbar-width:none}.rolka::-webkit-scrollbar{display:none}
+body.tylkoRolka main{padding-bottom:0}
+.rk{scroll-snap-align:start;scroll-snap-stop:always;height:calc(100dvh - 58px - env(safe-area-inset-top));min-height:0;padding:0;color:#fff;position:relative;overflow:hidden;border:0;display:block}
+.rk::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.07);top:-140px;right:-160px}
+.rk::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.05);bottom:-120px;left:-120px}
+.rkIn{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;padding:28px 26px 40px;opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease}
+.rk.vis .rkIn{opacity:1;transform:none}
+.m-granat{background:linear-gradient(160deg,#0b1533,#1a5fd0)}.m-niebieski{background:linear-gradient(160deg,#0d47a1,#3fa3ff)}.m-fiolet{background:linear-gradient(160deg,#3b0f80,#8b5cf6)}
+.m-brazowy{background:linear-gradient(160deg,#2b170b,#9a6a43)}.m-zielony{background:linear-gradient(160deg,#064e3b,#10b981)}.m-bursztyn{background:linear-gradient(160deg,#7c2d12,#f59e0b)}
+.m-czerwony{background:linear-gradient(160deg,#7f1d1d,#ef4444)}.m-turkus{background:linear-gradient(160deg,#134e4a,#14b8a6)}.m-grafit{background:linear-gradient(160deg,#111827,#4b5563)}
+.rkTop{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.rkTop small{opacity:.7;letter-spacing:0}
+.rkEm{font-style:normal;font-size:30px;display:block;margin-bottom:10px;letter-spacing:0}
+.rkTop .rkEm{display:inline;font-size:20px;margin:0 8px 0 0;vertical-align:-2px}
+.rkBig{font-size:clamp(44px,13vw,68px);font-weight:850;line-height:1.02;letter-spacing:-.03em;margin:14px 0 8px;font-variant-numeric:tabular-nums;text-shadow:0 2px 24px rgba(0,0,0,.15)}
+.t-hero .rkBig{font-size:clamp(34px,10vw,48px)}.t-koniec .rkBig{font-size:clamp(34px,10vw,46px)}
+.rkSub{font-size:16px;opacity:.88;line-height:1.4}
+.rkTr{display:inline-flex;align-self:flex-start;gap:6px;align-items:center;font-weight:800;font-size:15px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.18);margin-bottom:10px}
+.rkTr span{font-weight:500;opacity:.85;font-size:13px}.rkTr.up{background:rgba(16,185,129,.35)}.rkTr.down{background:rgba(239,68,68,.4)}
+.rkMini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
+.rkMini div{background:rgba(255,255,255,.12);border-radius:14px;padding:12px;backdrop-filter:blur(4px)}.rkMini b{display:block;font-size:20px;font-weight:800}.rkMini span{font-size:12px;opacity:.8}
+.rkVb{display:flex;align-items:flex-end;gap:5px;height:150px;margin-top:26px}
+.rkVb div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.rkVb i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:rgba(255,255,255,.85);height:0;transition:height .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d)}
+.rk.vis .rkVb i{height:var(--h)}.rkVb div:last-child i{background:#fff;box-shadow:0 0 18px rgba(255,255,255,.6)}
+.rkVb small{font-size:10px;opacity:.7}
+.rkHb{display:grid;gap:9px;margin-top:22px}
+.rkHb div{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.rkHb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}.rkHb b{font-weight:800}
+.rkHb i{display:block;height:12px;border-radius:6px;background:rgba(255,255,255,.85);width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}.rk.vis .rkHb i{width:var(--w)}
+.rkCap{font-size:12.5px;opacity:.75;margin-top:10px}
+.rkPod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin-top:26px;text-align:center}
+.rkPod b{display:block;font-size:17px;font-weight:850}.rkPod small{display:block;font-size:11px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rkPod .pm{font-size:30px;margin-bottom:4px}
+.rkPod .pb{margin-top:8px;border-radius:12px 12px 4px 4px;background:rgba(255,255,255,.18);display:flex;align-items:flex-start;justify-content:center;padding-top:10px;font-weight:800;font-size:14px;height:0;overflow:hidden;transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.rk.vis .p0 .pb{height:130px;background:rgba(255,255,255,.3)}.rk.vis .p1 .pb{height:95px}.rk.vis .p2 .pb{height:70px}
+.rkSplit{display:flex;height:44px;border-radius:14px;overflow:hidden;margin-top:22px;background:rgba(255,255,255,.1)}
+.rkSplit div{width:0;transition:width .9s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden}
+.rk.vis .rkSplit div{width:var(--w)}.rkSplit .s0{background:rgba(255,255,255,.85);color:#3b2314}.rkSplit .s1{background:rgba(255,255,255,.25)}
+.rkRing{width:170px;height:170px;margin:22px auto 0;display:block;transform:rotate(-90deg)}
+.rkRing circle{fill:none;stroke-width:12}.rkRing .bg{stroke:rgba(255,255,255,.18)}
+.rkRing .fg{stroke:#fff;stroke-linecap:round;stroke-dasharray:314.16;stroke-dashoffset:314.16;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.rk.vis .rkRing .fg{stroke-dashoffset:calc(314.16 - 314.16 * var(--p) / 100)}
+.rkList{margin-top:20px;background:rgba(0,0,0,.18);border-radius:14px;padding:6px 14px;font-size:14px;max-height:30vh;overflow:auto}
+.rkList div{padding:7px 0;border-bottom:1px solid rgba(255,255,255,.12)}.rkList div:last-child{border:0}.rkList .mu{opacity:.7}
+.rkBtn{margin-top:26px;border:0;border-radius:14px;background:#fff;color:#0b1533;font:inherit;font-weight:800;font-size:17px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.rkHint{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:13px;opacity:.75;animation:rkB 1.6s ease-in-out infinite}
+@keyframes rkB{50%{transform:translateY(-6px)}}
+.rkDots{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:grid;gap:6px;z-index:3;pointer-events:none}
+.rkDots i{display:block;width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.4);transition:height .3s}.rkDots i.on{height:18px;background:#fff}
+.rkRef{position:absolute;top:12px;right:12px;z-index:4;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:20px;backdrop-filter:blur(4px)}
+body.rkFull .rolka,body.rkFull .rk{height:calc(100dvh - 58px - 112px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+body.rkFull.rkSolo .rolka,body.rkFull.rkSolo .rk{height:calc(100dvh - 58px - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+body.rkFull main{padding-bottom:0}
+body.rkFull #inst{display:none!important}
 </style>
 </head>
 <body>
@@ -201,6 +259,8 @@ input,textarea,select{background:#fff;border-color:#d9dee5;border-radius:10px;mi
     <div id="wizLista"></div>
     <div id="wizProblem" class="msg wait" hidden style="margin-top:10px"></div>
     <div id="wizPelnyBox" hidden style="margin-top:14px"><label>Proszki w kawomacie</label><div class="dosyp"><button type="button" data-dos="pelny">Dosypałem do pełna</button><button type="button" data-dos="brak">Nie dosypywałem</button><button type="button" data-dos="niepelny">Dosypałem, ale nie do pełna – zabrakło produktu</button></div></div>
+    <div id="wizMomaBox" style="margin-top:14px"><label>Towar i aplikacja MOMA</label><div class="dosyp"><button type="button" data-tow="tak">Dokładałem lub zabierałem towar</button><button type="button" data-tow="nie">Bez zmian w towarze</button></div>
+      <div id="wizMomaPot" hidden style="margin-top:10px"><p class="hint" style="margin:0 0 8px">Każda zmiana towaru musi być wpisana w MOMA.</p><div class="dosyp"><button type="button" data-moma="tak">✓ Operacja w MOMA wykonana</button><button type="button" data-moma="pozniej">Zrobię w MOMA później – brak zasięgu</button></div></div></div>
     <div id="wizZadBox"><label>Do zrobienia przy tej wizycie</label>
     <div id="wizZad"></div></div>
     <label for="wizUw">Uwagi</label><textarea id="wizUw" placeholder="np. co było nie tak, co zostało zrobione"></textarea>
@@ -235,7 +295,7 @@ input,textarea,select{background:#fff;border-color:#d9dee5;border-radius:10px;mi
     <p class="hint" id="stInfo"></p><div id="stOut"></div>
   </section>
   <section class="card" id="instrBox" hidden><h2>Instrukcje</h2><div class="instr" id="instrOut"></div></section>
-  <section id="rolkaBox" hidden><div style="display:flex;gap:8px;margin-bottom:8px"><button type="button" class="btn" id="rkKopiuj" style="margin:0">Kopiuj dane dla Claude</button><button type="button" class="btn sec" id="rkOdswiez" style="margin:0;max-width:120px">Odśwież</button></div><p class="hint" id="rkInfo" style="margin:0 0 8px"></p><div class="rolka" id="rkOut"></div></section>
+  <section id="rolkaBox" hidden><div class="rolka" id="rkOut"></div><div class="rkDots" id="rkDots"></div><button type="button" class="rkRef" id="rkOdswiez" aria-label="Odśwież">↻</button><p class="hint" id="rkInfo" hidden></p><button type="button" id="rkKopiuj" hidden></button></section>
   <section class="card" id="awBox" hidden>
     <h2>Zgłoś usterkę</h2>
     <label for="awAut">Automat</label><select id="awAut"></select>
@@ -738,19 +798,43 @@ function rysujStat(pobierz){
     (w.straty.length?'<h3 style="font-size:16px;margin:16px 0 4px">Zgłoszone straty</h3>'+w.straty.slice().reverse().slice(0,30).map(function(s){var p=STAT.produkty.filter(function(x){return x.kod===s[1]})[0];return '<div class="rItem">'+esc(p?p.nazwa:s[1])+' '+s[2]+'%'+(s[3]?' · '+esc(s[3]):'')+'<br><small>'+esc(s[0])+' · '+esc(s[4])+(s[5]?' · '+esc(s[5]):'')+'</small></div>'}).join(''):'');
 }
 $('stOkres').addEventListener('change',function(){rysujStat(true)});$('stMag').addEventListener('change',function(){rysujStat(false)});
-var INSTR_DOM=[{"f": "trasa", "tytul": "Rozpoczęcie dnia", "kroki": ["Otwórz aplikację i sprawdź „Trasa na dziś” – kolejność automatów i plan dnia.", "Spakuj towar i pełne paczki proszków na trasę.", "Przeczytaj ogłoszenie na górze ekranu, jeśli jest."]}, {"f": "trasa", "tytul": "Wizyta w automacie", "kroki": ["Przy automacie naciśnij „Rozpocznij wizytę”.", "Przejdź checklistę – każdy punkt OK albo Problem. Przy problemie opisz go w uwagach.", "Jeśli aplikacja pokazuje mycie albo przegląd – wykonaj i odhacz wszystkie czynności.", "Zrób zdjęcie i naciśnij „Zapisz wizytę”. Bez zasięgu wizyta wyśle się sama później."]}, {"f": "trasa", "tytul": "Proszki w kawomacie", "kroki": ["Proszki dosypujesz wtedy, kiedy trzeba – nie przy każdej wizycie.", "Jeśli dosypujesz – zawsze do pełna.", "Przy zapisie wizyty zaznacz: „Dosypałem do pełna”, „Nie dosypywałem” albo „Dosypałem, ale nie do pełna – zabrakło produktu”."]}, {"f": "trasa", "tytul": "Usterka", "kroki": ["Naciśnij „Zgłoś usterkę” przy automacie albo w menu Więcej.", "Wybierz rodzaj, opisz krótko i dodaj zdjęcie. Kierownik dostanie wiadomość.", "Po naprawie odhacz „Usterka usunięta” przy następnej wizycie."]}, {"f": "paczki", "tytul": "Paczka zeszła", "kroki": ["Gdy paczka proszku jest pusta: Paczki → „Paczka zeszła”.", "Wybierz produkt i automat, przy którym paczka się skończyła.", "Jeśli korzystasz z kilku magazynów – wybierz, z którego wziąłeś paczkę.", "Wpisuj od razu – nie zbieraj na koniec dnia."]}, {"f": "paczki", "tytul": "Strata i utylizacja paczek", "kroki": ["Rozsypane lub zmarnowane: „Strata” – podaj, ile procent paczki się zmarnowało, i powód (100% = cała paczka).", "Przeterminowane lub uszkodzone pełne paczki: „Utylizacja” z powodem."]}, {"f": "straty", "tytul": "Strata towaru z automatu", "kroki": ["Straty → „Strata towaru”, wybierz lokalizację i numer automatu.", "Dodaj każdy towar: przyczyna (przeterminowany/uszkodzony), termin ważności z opakowania, ilość.", "Naciśnij „Wyślij zgłoszenie”. Kierownik zaakceptuje je w panelu."]}, {"f": "straty", "tytul": "Zwrot towaru i kod nadania", "kroki": ["Straty → „Zwrot do magazynu”, wpisz towar tak samo jak przy stracie.", "Potrzebujesz kodu do paczki – naciśnij „Poproś o kod nadania”. Kod pojawi się w aplikacji."]}, {"f": "magazyn", "tytul": "Przyjęcie dostawy", "kroki": ["Magazyn → wybierz „Magazyn główny” → „Przyjęcie”.", "Przelicz paczki dwa razy i wpisz liczby. Dokument dostaje numer PZ."]}, {"f": "magazyn", "tytul": "Wydanie do terenu i zwrot", "kroki": ["„Przekazanie”: wybierz magazyn terenowy i liczby paczek – numer PR.", "„Zwrot”: wpisz dopiero, gdy paczki fizycznie wróciły – numer ZW.", "Wydawaj najpierw paczki z najkrótszą datą ważności."]}, {"f": "magazyn", "tytul": "Utylizacja i różnice", "kroki": ["Uszkodzone lub przeterminowane: „Utylizacja” z powodem.", "Różnic na półkach nie poprawiaj sam – zgłoś kierownikowi."]}, {"f": "magazyn", "tytul": "Stany minimalne i kody zwrotu", "kroki": ["„Stany minimalne”: minimum (czerwony) i ostrzeżenie (pomarańczowy) dla każdego magazynu.", "Kody zwrotu InPost wpisz w polu kodów (każdy w nowej linii). Wolny kod trafi do pracownika, który o niego poprosi."]}, {"f": "rolka", "tytul": "Rolka", "kroki": ["Przewijaj karty palcem w górę i w dół – każda karta to jedna informacja.", "Zielone = w porządku, czerwone lub pomarańczowe = wymaga uwagi."]}, {"f": "rolka", "tytul": "Pytania do Claude", "kroki": ["Naciśnij „Kopiuj dane dla Claude”.", "Otwórz swojego Claude, wklej dane i zadaj pytanie, np. „Które automaty mają przeglądy po terminie?”."]}];
+var INSTR_DOM=[{"f": "trasa", "tytul": "Rozpoczęcie dnia", "kroki": ["Otwórz aplikację i sprawdź „Trasa na dziś” – kolejność automatów i plan dnia.", "Spakuj towar i pełne paczki proszków na trasę.", "Przeczytaj ogłoszenie na górze ekranu, jeśli jest."]}, {"f": "trasa", "tytul": "Wizyta w automacie", "kroki": ["Przy automacie naciśnij „Rozpocznij wizytę”.", "Przejdź checklistę – każdy punkt OK albo Problem. Przy problemie opisz go w uwagach.", "Jeśli aplikacja pokazuje mycie albo przegląd – wykonaj i odhacz wszystkie czynności.", "Jeśli dokładałeś lub zabierałeś towar – od razu wykonaj odpowiednią operację w aplikacji MOMA i potwierdź to w Quatro Planer. Bez zasięgu zaznacz „Zrobię w MOMA później” i uzupełnij przy pierwszej okazji.", "Zrób zdjęcie i naciśnij „Zapisz wizytę”. Bez zasięgu wizyta wyśle się sama później."]}, {"f": "trasa", "tytul": "Proszki w kawomacie", "kroki": ["Proszki dosypujesz wtedy, kiedy trzeba – nie przy każdej wizycie.", "Jeśli dosypujesz – zawsze do pełna.", "Przy zapisie wizyty zaznacz: „Dosypałem do pełna”, „Nie dosypywałem” albo „Dosypałem, ale nie do pełna – zabrakło produktu”."]}, {"f": "trasa", "tytul": "Usterka", "kroki": ["Naciśnij „Zgłoś usterkę” przy automacie albo w menu Więcej.", "Wybierz rodzaj, opisz krótko i dodaj zdjęcie. Kierownik dostanie wiadomość.", "Po naprawie odhacz „Usterka usunięta” przy następnej wizycie."]}, {"f": "paczki", "tytul": "Paczka zeszła", "kroki": ["Gdy paczka proszku jest pusta: Paczki → „Paczka zeszła”.", "Wybierz produkt i automat, przy którym paczka się skończyła.", "Jeśli korzystasz z kilku magazynów – wybierz, z którego wziąłeś paczkę.", "Wpisuj od razu – nie zbieraj na koniec dnia."]}, {"f": "paczki", "tytul": "Strata i utylizacja paczek", "kroki": ["Rozsypane lub zmarnowane: „Strata” – podaj, ile procent paczki się zmarnowało, i powód (100% = cała paczka).", "Przeterminowane lub uszkodzone pełne paczki: „Utylizacja” z powodem."]}, {"f": "straty", "tytul": "Strata towaru z automatu", "kroki": ["Straty → „Strata towaru”, wybierz lokalizację i numer automatu.", "Dodaj każdy towar: przyczyna (przeterminowany/uszkodzony), termin ważności z opakowania, ilość.", "Naciśnij „Wyślij zgłoszenie”. Kierownik zaakceptuje je w panelu."]}, {"f": "straty", "tytul": "Zwrot towaru i kod nadania", "kroki": ["Straty → „Zwrot do magazynu”, wpisz towar tak samo jak przy stracie.", "Potrzebujesz kodu do paczki – naciśnij „Poproś o kod nadania”. Kod pojawi się w aplikacji."]}, {"f": "magazyn", "tytul": "Przyjęcie dostawy", "kroki": ["Magazyn → wybierz „Magazyn główny” → „Przyjęcie”.", "Przelicz paczki dwa razy i wpisz liczby. Dokument dostaje numer PZ."]}, {"f": "magazyn", "tytul": "Wydanie do terenu i zwrot", "kroki": ["„Przekazanie”: wybierz magazyn terenowy i liczby paczek – numer PR.", "„Zwrot”: wpisz dopiero, gdy paczki fizycznie wróciły – numer ZW.", "Wydawaj najpierw paczki z najkrótszą datą ważności."]}, {"f": "magazyn", "tytul": "Utylizacja i różnice", "kroki": ["Uszkodzone lub przeterminowane: „Utylizacja” z powodem.", "Różnic na półkach nie poprawiaj sam – zgłoś kierownikowi."]}, {"f": "magazyn", "tytul": "Stany minimalne i kody zwrotu", "kroki": ["„Stany minimalne”: minimum (czerwony) i ostrzeżenie (pomarańczowy) dla każdego magazynu.", "Kody zwrotu InPost wpisz w polu kodów (każdy w nowej linii). Wolny kod trafi do pracownika, który o niego poprosi."]}, {"f": "rolka", "tytul": "Rolka", "kroki": ["Przewijaj karty palcem w górę i w dół – każda karta to jedna informacja.", "Zielone = w porządku, czerwone lub pomarańczowe = wymaga uwagi."]}, {"f": "rolka", "tytul": "Pytania do Claude", "kroki": ["Naciśnij „Kopiuj dane dla Claude”.", "Otwórz swojego Claude, wklej dane i zadaj pytanie, np. „Które automaty mają przeglądy po terminie?”."]}];
 var PROC=store.get('zt_proc',null);
 var FUN_NAZWY={wszyscy:'Dla wszystkich',trasa:'Serwis automatów',paczki:'Proszki w trasie',magazyn:'Magazynier',straty:'Straty i zwroty towaru',rolka:'Podgląd dla zarządu'};
 function rysujInstr(){var l=PROC||INSTR_DOM.filter(function(x){return x.f==='wszyscy'||ma(x.f)});var grupy=l.map(function(x){return x.f}).filter(function(f,i,a){return a.indexOf(f)===i});var ost='';
   $('instrOut').innerHTML=l.length?l.map(function(s,i){var h='';if(grupy.length>1&&s.f!==ost){ost=s.f;h='<h3 class="instrGr">'+esc(FUN_NAZWY[s.f]||s.f)+'</h3>'}return h+'<details'+(i===0?' open':'')+'><summary>'+esc(s.tytul)+'</summary><ol>'+s.kroki.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></details>'}).join(''):'<p class="hint">Brak instrukcji dla Twoich funkcji.</p>'}
 var ROLKA=store.get('zt_rolka',null);
 function pobierzRolke(){rysujRolke();if(!navigator.onLine)return;$('rkInfo').textContent='Pobieranie…';
-  try{google.script.run.withSuccessHandler(function(d){ROLKA=d;store.set('zt_rolka',d);rysujRolke()}).withFailureHandler(function(e){$('rkInfo').textContent=(e&&e.message)||'Nie udało się pobrać.'}).rolkaDane(PIN)}catch(e){}}
-function rysujRolke(){if(!ROLKA){$('rkOut').innerHTML='';return}$('rkInfo').textContent='Stan na '+ROLKA.stan+' · przewiń w dół';
-  $('rkOut').innerHTML=ROLKA.karty.map(function(k,i){return '<div class="rk '+esc(k.ton)+'"><small style="color:var(--mute)">'+(i+1)+' / '+ROLKA.karty.length+'</small><h2 style="margin:6px 0 0">'+esc(k.tytul)+'</h2><div class="big">'+esc(k.duza)+'</div><div style="color:var(--mute)">'+esc(k.podpis)+'</div>'+(k.lista.length?'<ul>'+k.lista.slice(0,8).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+(k.lista.length>8?'<li>…i jeszcze '+(k.lista.length-8)+'</li>':'')+'</ul>':'')+'</div>'}).join('')}
+  try{google.script.run.withSuccessHandler(function(d){ROLKA=d;store.set('zt_rolka',d);rysujRolke()}).withFailureHandler(function(e){if(!ROLKA)$('rkOut').innerHTML='<div class="rk m-grafit vis"><div class="rkIn"><div class="rkEm">📡</div><div class="rkSub">'+esc((e&&e.message)||'Nie udało się pobrać danych.')+'</div></div></div>'}).rolkaDane(PIN)}catch(e){}}
+function rkZl(v){return Math.round(v).toLocaleString('pl-PL')}
+function rysujRolke(){if(!ROLKA){$('rkOut').innerHTML='<div class="rk m-granat"><div class="rkIn"><div class="rkEm">⏳</div><div class="rkT">Ładowanie…</div></div></div>';return}
+  var K=ROLKA.karty,n=K.length;
+  $('rkOut').innerHTML=K.map(function(k,i){var m=k.motyw||(k.ton==='zle'?'czerwony':k.ton==='uwaga'?'bursztyn':k.ton==='dobrze'?'zielony':'granat');var h='';
+    h+='<div class="rkTop"><span>'+(k.emoji?'<i class="rkEm">'+esc(k.emoji)+'</i>':'')+esc(k.tytul)+'</span><small>'+(i+1)+'/'+n+'</small></div>';
+    h+='<div class="rkBig"'+(typeof k.liczba==='number'?' data-cnt="'+k.liczba+'" data-txt="'+esc(k.duza)+'"':'')+'>'+esc(k.duza)+'</div>';
+    if(k.trend){var up=k.trend.proc>=0,dob=k.trendNeutralny?null:k.trend.dobrze;h+='<div class="rkTr '+(dob===null?'neu':dob?'up':'down')+'">'+(up?'▲':'▼')+' '+(up?'+':'')+k.trend.proc+'% <span>'+esc(k.trendOpis||'')+'</span></div>'}
+    h+='<div class="rkSub">'+esc(k.podpis)+'</div>';
+    if(k.mini)h+='<div class="rkMini">'+k.mini.map(function(x){return '<div><b>'+esc(x.v)+'</b><span>'+esc(x.l)+'</span></div>'}).join('')+'</div>';
+    if(k.podium&&k.podium.length){var ord=[1,0,2].filter(function(x){return k.podium[x]}),med=['🥇','🥈','🥉'];h+='<div class="rkPod">'+ord.map(function(x){var p=k.podium[x];return '<div class="p'+x+'"><div class="pm">'+med[x]+'</div><b>'+esc(p.n)+'</b><small>'+esc(p.l)+'</small><div class="pb"><span>'+esc(p.v)+'</span></div></div>'}).join('')+'</div>'}
+    if(k.podzial){var t=k.podzial.reduce(function(s,x){return s+x.v},0)||1;h+='<div class="rkSplit">'+k.podzial.map(function(x,j){return '<div class="s'+j+'" style="--w:'+(x.v/t*100)+'%"><span>'+esc(x.l)+' '+Math.round(x.v/t*100)+'%</span></div>'}).join('')+'</div>'}
+    if(typeof k.procent==='number')h+='<svg class="rkRing" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="bg"/><circle cx="60" cy="60" r="50" class="fg" style="--p:'+k.procent+'"/></svg>';
+    if(k.wykres&&k.wykres.length){var mx=Math.max.apply(null,k.wykres.map(function(w){return w.v}))||1;
+      h+=k.poziomy?'<div class="rkHb">'+k.wykres.map(function(w){return '<div><span>'+esc(w.l)+'</span><i style="--w:'+(w.v/mx*100)+'%"></i><b>'+w.v+'</b></div>'}).join('')+'</div>'
+        :'<div class="rkVb">'+k.wykres.map(function(w,j){return '<div title="'+esc(w.l)+': '+w.v+'"><i style="--h:'+Math.max(3,w.v/mx*100)+'%;--d:'+(j*40)+'ms"></i><small>'+esc(w.l.split(' ')[0])+'</small></div>'}).join('')+'</div>';
+      if(k.wykresOpis)h+='<div class="rkCap">'+esc(k.wykresOpis)+'</div>'}
+    if(k.lista&&k.lista.length)h+='<div class="rkList">'+k.lista.slice(0,6).map(function(x){return '<div>'+esc(x)+'</div>'}).join('')+(k.lista.length>6?'<div class="mu">i jeszcze '+(k.lista.length-6)+'…</div>':'')+'</div>';
+    if(k.typ==='koniec')h+='<button type="button" class="rkBtn" data-rkcopy>Kopiuj dane dla Claude</button><div class="rkCap" style="margin-top:14px">Stan na '+esc(ROLKA.stan)+'</div>';
+    if(i===0)h+='<div class="rkHint">przesuń w górę ↑</div>';
+    return '<div class="rk m-'+esc(m)+' t-'+esc(k.typ||'liczba')+'" data-i="'+i+'"><div class="rkIn">'+h+'</div></div>'}).join('');
+  $('rkDots').innerHTML=K.map(function(k,i){return '<i data-d="'+i+'"></i>'}).join('');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>.55){var c=e.target;c.classList.add('vis');var ix=+c.dataset.i;document.querySelectorAll('#rkDots i').forEach(function(d,j){d.classList.toggle('on',j===ix)});
+    var b=c.querySelector('[data-cnt]');if(b&&!b.dataset.done){b.dataset.done=1;var to=+b.dataset.cnt,txt=b.dataset.txt,t0=performance.now(),zl=/zł/.test(txt),fr=function(t){var p=Math.min(1,(t-t0)/900),v=to*(1-Math.pow(1-p,3));b.textContent=p<1?(zl?rkZl(v)+' zł':Math.round(v)):txt;if(p<1)requestAnimationFrame(fr)};requestAnimationFrame(fr)}}})},{root:$('rkOut'),threshold:[.6]});
+  document.querySelectorAll('#rkOut .rk').forEach(function(c){io.observe(c)});
+}
+document.addEventListener('click',function(e){if(e.target.closest('[data-rkcopy]'))$('rkKopiuj').click()});
 $('rkOdswiez').addEventListener('click',pobierzRolke);
 $('rkKopiuj').addEventListener('click',function(){if(!ROLKA)return;var t=ROLKA.tekst+'\n\nOdpowiadaj krótko, samymi faktami na podstawie tych danych.';
-  (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('rkInfo').textContent='Skopiowano ✓ Wklej w rozmowie z Claude i zadaj pytanie.'}).catch(function(){prompt('Skopiuj tekst:',t)})});
+  (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('rkInfo').textContent='Skopiowano ✓ Wklej w rozmowie z Claude i zadaj pytanie.';var bb=document.querySelector('[data-rkcopy]');if(bb){bb.textContent='Skopiowano ✓ Wklej w Claude';setTimeout(function(){bb.textContent='Kopiuj dane dla Claude'},2500)}}).catch(function(){prompt('Skopiuj tekst:',t)})});
 
 /* ===================== PIN, trasa i wizyty ===================== */
 var PIN=store.get('zt_pin',''), IMIE=store.get('zt_imie',''), ROLA=store.get('zt_rola','pracownik');
@@ -830,11 +914,11 @@ function ustawWidok(w){
   widok=['zgl','pacz','wiecej','stat','instr','rolka'].indexOf(w)>=0?w:'trasa';store.set('zt_widok',widok==='rolka'&&!tylkoRolka()?'wiecej':widok);
   var navW=widok==='stat'||widok==='instr'||widok==='rolka'?'wiecej':widok;
   document.querySelectorAll('#nav .tog').forEach(function(x){x.classList.toggle('on',x.dataset.w===navW)});
-  $('nav').hidden=tylkoRolka();
+  $('nav').hidden=tylkoRolka();document.body.classList.toggle('rkFull',widok==='rolka');document.body.classList.toggle('rkSolo',tylkoRolka());
   var ex=widok==='wiecej'||widok==='stat'||widok==='instr'||widok==='rolka';
   $('wiecejBox').hidden=widok!=='wiecej';$('statBox').hidden=widok!=='stat';$('instrBox').hidden=widok!=='instr';$('rolkaBox').hidden=widok!=='rolka';
   if(ex){$('awBox').hidden=true;$('paczBox').hidden=true;$('trasaBox').hidden=true;$('wizBox').hidden=true;['modeCard','kimCard','towCard','listCard','kodBox'].forEach(function(id){$(id).hidden=true});
-    $('h1').textContent={wiecej:'Więcej',stat:'Statystyki',instr:'Instrukcje',rolka:'Rolka'}[widok];
+    $('h1').textContent={wiecej:'Więcej',stat:'Statystyki',instr:'Instrukcje',rolka:'Podgląd dla zarządu'}[widok];
     if(widok==='stat')rysujStat(true);if(widok==='instr')rysujInstr();if(widok==='rolka')pobierzRolke();return}
   var t=widok==='trasa',pz=widok==='pacz';
   $('awBox').hidden=true;$('paczBox').hidden=!pz;
@@ -907,7 +991,7 @@ function otworzWizyte(num){
   $('wizZadBox').hidden=!zad.length&&!aw.length;
   $('wizZad').innerHTML=zad.map(function(z){var cz=z.czynnosci&&z.czynnosci.length?z.czynnosci:['Wykonano'];return '<div class="przeg'+(z.zostalo<0?' red':'')+'" data-zk="'+esc(z.kod)+'"><b>'+esc(z.nazwa)+'</b> <small>'+(z.zostalo<0?'PO TERMINIE '+(-z.zostalo)+' dni':z.zostalo===0?'termin dziś':'termin za '+z.zostalo+' dni')+'</small>'+cz.map(function(c){return '<label class="zadChk"><input type="checkbox" data-zc="'+esc(z.kod)+'" value="'+esc(c)+'"> <span>'+esc(c)+'</span></label>'}).join('')+'<small class="mute">Odhacz wszystkie czynności, jeśli robisz ten przegląd teraz. Jeśli nie – zostaw puste.</small></div>'}).join('')+
     aw.map(function(x){return '<label class="zadChk red"><input type="checkbox" data-awn="'+esc(x.id)+'"> <span><b>Usterka usunięta: '+esc(x.typ)+'</b>'+(x.opis?' – '+esc(x.opis):'')+(x.komentarz?'<br><small>Biuro: '+esc(x.komentarz)+'</small>':'')+'</span></label>'}).join('');
-  $('wizPelnyBox').hidden=a.typ!=='Kawa';wiz.dos=null;document.querySelectorAll('[data-dos]').forEach(function(b){b.classList.remove('on')});
+  $('wizPelnyBox').hidden=a.typ!=='Kawa';wiz.dos=null;wiz.tow=null;wiz.moma=null;$('wizMomaPot').hidden=true;document.querySelectorAll('[data-dos],[data-tow],[data-moma]').forEach(function(b){b.classList.remove('on')});
   $('wizUw').value='';$('wizFoto').value='';$('wizPrev').innerHTML='';$('wizOut').innerHTML='';$('wizProblem').hidden=true;
   ustawWidok('trasa');window.scrollTo(0,0);
 }
@@ -934,7 +1018,10 @@ $('wizFoto').addEventListener('change',function(){
   img.onerror=function(){$('wizPrev').innerHTML='<p class="msg err">Nie udało się odczytać zdjęcia. Zrób je jeszcze raz.</p>'};
   img.src=url;
 });
-document.querySelectorAll('[data-dos]').forEach(function(b){b.addEventListener('click',function(){if(!wiz)return;wiz.dos=b.dataset.dos;document.querySelectorAll('[data-dos]').forEach(function(x){x.classList.toggle('on',x===b)})})});
+document.querySelectorAll('[data-dos]').forEach(function(b){b.addEventListener('click',function(){if(!wiz)return;wiz.dos=b.dataset.dos;document.querySelectorAll('[data-dos]').forEach(function(x){x.classList.toggle('on',x===b)});if(wiz.dos!=='brak'&&wiz.tow!=='tak')ustawTow('tak')})});
+function ustawTow(v){wiz.tow=v;document.querySelectorAll('[data-tow]').forEach(function(x){x.classList.toggle('on',x.dataset.tow===v)});$('wizMomaPot').hidden=v!=='tak';if(v!=='tak'){wiz.moma=null;document.querySelectorAll('[data-moma]').forEach(function(x){x.classList.remove('on')})}}
+document.querySelectorAll('[data-tow]').forEach(function(b){b.addEventListener('click',function(){if(wiz)ustawTow(b.dataset.tow)})});
+document.querySelectorAll('[data-moma]').forEach(function(b){b.addEventListener('click',function(){if(!wiz)return;wiz.moma=b.dataset.moma;document.querySelectorAll('[data-moma]').forEach(function(x){x.classList.toggle('on',x===b)})})});
 $('wizAnuluj').addEventListener('click',function(){wiz=null;ustawWidok('trasa')});
 $('wizZapisz').addEventListener('click',function(){
   if(!wiz)return;var items=wiz.items;
@@ -942,6 +1029,8 @@ $('wizZapisz').addEventListener('click',function(){
   var bad=items.some(function(t,i){return !wiz.lista[i]});
   if(bad&&!$('wizUw').value.trim()){$('wizOut').innerHTML='<div class="msg err">Opisz problem w uwagach.</div>';$('wizUw').focus();return}
   if(wiz.a.typ==='Kawa'&&!wiz.dos){$('wizOut').innerHTML='<div class="msg err">Zaznacz, czy dosypywałeś proszki do kawomatu.</div>';$('wizPelnyBox').scrollIntoView({block:'center'});return}
+  if(!wiz.tow){$('wizOut').innerHTML='<div class="msg err">Zaznacz, czy dokładałeś lub zabierałeś towar.</div>';$('wizMomaBox').scrollIntoView({block:'center'});return}
+  if(wiz.tow==='tak'&&!wiz.moma){$('wizOut').innerHTML='<div class="msg err">Potwierdź operację w aplikacji MOMA.</div>';$('wizMomaBox').scrollIntoView({block:'center'});return}
   if(!wiz.foto){$('wizOut').innerHTML='<div class="msg err">Zrób zdjęcie na potwierdzenie wizyty.</div>';return}
   var zad=[],awn=[],czyn={},niepelne=[];
   document.querySelectorAll('#wizZad [data-zk]').forEach(function(box){var k=box.dataset.zk,all=box.querySelectorAll('[data-zc]'),on=[];all.forEach(function(c){if(c.checked)on.push(c.value)});
@@ -949,7 +1038,7 @@ $('wizZapisz').addEventListener('click',function(){
   if(niepelne.length){$('wizOut').innerHTML='<div class="msg err">'+esc(niepelne.join(', '))+': odhacz wszystkie czynności albo żadnej (przegląd zostanie na następną wizytę).</div>';return}document.querySelectorAll('#wizZad [data-awn]').forEach(function(c){if(c.checked)awn.push(c.dataset.awn)});
   var lista={};items.forEach(function(t,i){lista[t]=!!wiz.lista[i]});
   var d=new Date(),rodzaj=zad.length?zad.map(function(z){return z==='P1'?'Mycie i dezynfekcja':z==='P3'||z==='P4'?'Przegląd techniczny '+z:z}).join(' + '):'Serwis bieżący';
-  var w={id:uid(),automat:wiz.a.numer,data:dzisIso(),godzina:('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2),rodzaj:rodzaj+(awn.length?' + naprawa':''),start:wiz.start,awarie:awn,czynnosci:czyn,lista:lista,pelny:wiz.a.typ==='Kawa'?wiz.dos:true,uwagi:$('wizUw').value.trim(),zadania:zad,zdjecie:{dane:wiz.foto,typ:'image/jpeg'}};
+  var w={id:uid(),automat:wiz.a.numer,data:dzisIso(),godzina:('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2),rodzaj:rodzaj+(awn.length?' + naprawa':''),start:wiz.start,awarie:awn,czynnosci:czyn,lista:lista,pelny:wiz.a.typ==='Kawa'?wiz.dos:true,moma:wiz.tow==='tak'?wiz.moma:'nie',uwagi:$('wizUw').value.trim(),zadania:zad,zdjecie:{dane:wiz.foto,typ:'image/jpeg'}};
   dodajDoKolejkiWizyt(w,function(ok){
     if(!ok){$('wizOut').innerHTML='<div class="msg err">Telefon nie ma miejsca na zapis zdjęcia. Usuń stare zdjęcia z telefonu i spróbuj ponownie.</div>';return}
     ODWIEDZONE[wiz.a.numer]=dzisIso();store.set('zt_odw',ODWIEDZONE);
