@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>Zgłoszenia z trasy – Quatro Vend</title>
+<title>Quatro Planer</title>
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Zgłoszenia">
+<meta name="apple-mobile-web-app-title" content="Quatro Planer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -88,6 +88,8 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid #9bbcf0;outlin
 .yn button{border:1px solid var(--line);background:#fff;border-radius:10px;font:inherit;font-weight:700;min-height:46px;padding:0 12px;color:var(--ink)}
 .yn button.on{background:var(--ok);border-color:var(--ok);color:#fff}
 .yn button.on.bad{background:var(--err);border-color:var(--err)}
+.dosyp{display:grid;gap:8px}.dosyp button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:12px;font:inherit;font-weight:600;text-align:left;min-height:48px;color:var(--ink)}.dosyp button.on{border-color:var(--ac);background:#eef3fc;color:var(--ac)}
+.instrGr{margin:16px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}.instrGr:first-child{margin-top:0}
 .zadChk{display:flex;gap:10px;align-items:flex-start;font-weight:400;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
 .zadChk input{width:24px;min-height:24px;margin-top:2px;accent-color:var(--ac)}
 #wizPrev img,#awPrev img{width:100%;border-radius:10px;margin-top:10px}
@@ -132,22 +134,56 @@ input,textarea,select{border-radius:8px;background:#f7f8fa;border-color:#dde2e8}
 .rk .big{font-size:52px;font-weight:700;line-height:1.1;margin:10px 0}.rk.dobrze .big{color:var(--ok)}.rk.zle .big{color:var(--err)}.rk.uwaga .big{color:var(--warn)}
 .rk ul{margin:12px 0 0;padding-left:18px;color:#333;font-size:15px}
 .instr details{border-bottom:1px solid #eef0f3;padding:10px 0}.instr summary{font-weight:600;cursor:pointer}.instr ol{margin:8px 0 0;padding-left:20px;line-height:1.6}
+
+/* ===== wygląd 2 – jak panel ===== */
+body{background:#f4f6f9;color:#0f172a;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;align-items:center;gap:12px;background:#fff;border-bottom:1px solid #e3e7ec;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+.hlogo{width:34px;height:34px;border-radius:9px;flex:none}
+.htxt{flex:1;min-width:0}.happ{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8a93a0;line-height:1.2}
+header h1{margin:0;font-size:19px;font-weight:750;letter-spacing:-.01em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avatar{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:#e8f0fc;color:#1a4fae;font:inherit;font-weight:750;font-size:14px;display:flex;align-items:center;justify-content:center;padding:0}
+.avatar.big{width:48px;height:48px;font-size:17px}
+.prof{display:flex;align-items:center;gap:12px;padding:2px 0 12px;border-bottom:1px solid #eef0f3;margin-bottom:4px}.prof b{font-size:17px}
+.chip{margin-left:0;margin-top:3px}
+main{padding:14px 12px 150px;gap:12px}
+.card{border:1px solid #e3e7ec;border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+h2{font-size:17px;font-weight:700;letter-spacing:-.005em;color:#0f172a}
+label{font-size:14px;font-weight:600;color:#334155}
+input,textarea,select{background:#fff;border-color:#d9dee5;border-radius:10px;min-height:48px;font-size:16px}
+.btn{border-radius:12px;font-weight:650;min-height:50px;font-size:16px}
+.tog{border-width:1.5px;border-color:#d9dee5;border-radius:12px;font-weight:650}
+.inst{border:1px solid #c7d7f3;background:#f5f8fe}
+.instTop{display:flex;gap:12px;align-items:center}.instTop img{width:42px;height:42px;border-radius:10px}.instTop b{display:block;font-size:16px}.instTop span{font-size:14px;color:#556}
+.instJak{margin-top:8px;font-size:15px}.instJak summary{color:var(--ac);font-weight:600;cursor:pointer;padding:4px 0}
+.inst .row{margin-top:10px}.inst .row .btn{min-height:44px}
+.aItem{border:1px solid #e3e7ec;border-left:4px solid var(--ac);border-radius:12px;padding:14px;margin-top:10px}
+.aItem.alarm{border-left-color:var(--err)}.aItem.done{border-left-color:var(--ok);background:#fbfefc}
+.aHead{font-size:16.5px}.aHead b{font-weight:750}
+.aTyp{border:0;background:#f1f3f6;color:#556;font-weight:650}
+.zad{border-radius:10px;font-size:14.5px}
+.kpi div{background:#f4f6f9;border-radius:10px;padding:10px}.kpi b{font-size:20px;font-weight:750}
+#nav{bottom:calc(24px + env(safe-area-inset-bottom));padding:6px 6px 4px;box-shadow:0 -4px 16px rgba(15,23,42,.05)}
+#nav .tog{font-size:11.5px;border-radius:10px;min-height:54px}
+#nav .tog.on{background:#eef3fc;color:var(--ac)}
+.bar{background:#f8f9fb;border-top:1px solid #eef0f3}
+.menuL button{padding:15px 2px;font-size:16px}
+.login{background:#f4f6f9}.pinPad button{background:#fff;border-color:#e3e7ec;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.chk{padding:12px 0}.yn button{border-radius:10px;min-height:44px}
+.rItem.czeka{background:#fff8eb;border-radius:8px;padding:9px 10px;border:1px dashed #e7c27a;margin-bottom:6px}
+.rItem.odrz{background:#fdecec;border-radius:8px;padding:9px 10px;border:1px solid #f0b4b4;color:var(--err);margin-bottom:6px}
+.rItem .lnk{border:0;background:none;color:var(--ac);font:inherit;font-weight:650;padding:4px 0}
 </style>
 </head>
 <body>
-<header><img class="logo" alt="Quatro Vend" src="data:image/png;base64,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"><div class="sep"></div><h1>Zgłoszenia z trasy<small id="h1">Strata towaru</small></h1></header>
-<div class="login" id="login" hidden><img class="logo" alt="Quatro Vend" src="ikona-192.png" style="height:64px;border-radius:14px"><h2>Zgłoszenia z trasy</h2><p class="hint" style="margin:0">Wpisz swój PIN</p><div class="pinVal" id="pinVal"></div><p class="msg err" id="pinMsg" style="min-height:0;padding:0 8px;background:none"></p><div class="pinPad" id="pinPad"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="k2" data-k="del">Usuń</button><button type="button" data-k="0">0</button><button type="button" class="k2" data-k="ok">OK</button></div><p class="hint" style="margin-top:18px;text-align:center">PIN nadaje kierownik. Nie masz PIN-u? Zapytaj w biurze.</p></div>
+<header><img class="hlogo" alt="" src="ikona-192.png"><div class="htxt"><span class="happ">Quatro Planer</span><h1 id="h1">Trasa i wizyty</h1></div><button type="button" class="avatar" id="avatar" aria-label="Moje konto"></button></header>
+<div class="login" id="login" hidden><img class="logo" alt="Quatro Vend" src="ikona-192.png" style="height:64px;border-radius:14px"><h2>Quatro Planer</h2><p class="hint" style="margin:0">Wpisz swój PIN</p><div class="pinVal" id="pinVal"></div><p class="msg err" id="pinMsg" style="min-height:0;padding:0 8px;background:none"></p><div class="pinPad" id="pinPad"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="k2" data-k="del">Usuń</button><button type="button" data-k="0">0</button><button type="button" class="k2" data-k="ok">OK</button></div></div>
 <main>
   <section class="card inst" id="inst" hidden>
-    <h2>Zainstaluj aplikację</h2>
-    <p class="hint" style="margin-top:0;color:var(--ink)">Dodaj „Zgłoszenia” jako kafelek na ekranie – będzie się otwierać jak zwykła aplikacja, bez paska przeglądarki, także bez zasięgu.</p>
-    <div id="instKroki"></div>
+    <div class="instTop"><img src="ikona-192.png" alt=""><div><b>Zainstaluj Quatro Planer</b><span>Ikona na ekranie telefonu, działa też bez zasięgu.</span></div></div>
+    <details class="instJak"><summary>Jak to zrobić?</summary><div id="instKroki"></div></details>
     <div class="row"><button type="button" class="btn" id="instBtn" hidden>Zainstaluj</button><button type="button" class="btn sec later" id="instLater">Później</button></div>
   </section>
-  <section class="card">
-    <div class="who"><span>Zalogowany: <b id="kto"></b><span class="chip" id="rolaChip"></span></span><button type="button" id="wyloguj">Wyloguj</button></div>
-    <nav id="nav"><button type="button" class="tog on" data-w="trasa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M12 19h4.5a3.5 3.5 0 0 0 0-7h-8a3.5 3.5 0 0 1 0-7H12"/></svg><span>Trasa</span></button><button type="button" class="tog" data-w="pacz"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span id="navPacz">Paczki</span></button><button type="button" class="tog" data-w="zgl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 14h6"/></svg><span>Straty</span></button><button type="button" class="tog" data-w="wiecej"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>Więcej</span></button></nav>
-  </section>
+  <nav id="nav"><button type="button" class="tog on" data-w="trasa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M12 19h4.5a3.5 3.5 0 0 0 0-7h-8a3.5 3.5 0 0 1 0-7H12"/></svg><span>Trasa</span></button><button type="button" class="tog" data-w="pacz"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span id="navPacz">Paczki</span></button><button type="button" class="tog" data-w="zgl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 14h6"/></svg><span>Straty</span></button><button type="button" class="tog" data-w="wiecej"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>Więcej</span></button></nav>
   <section class="card" id="trasaBox">
     <div id="trasaOgl"></div>
     <h2 id="trasaHead">Trasa</h2>
@@ -164,7 +200,7 @@ input,textarea,select{border-radius:8px;background:#f7f8fa;border-color:#dde2e8}
     <label>Checklista wizyty</label>
     <div id="wizLista"></div>
     <div id="wizProblem" class="msg wait" hidden style="margin-top:10px"></div>
-    <label class="zadChk" id="wizPelnyBox" hidden style="margin-top:12px"><input type="checkbox" id="wizNiepelny"> <span>Nie dosypałem do pełna – zabrakło produktu</span></label>
+    <div id="wizPelnyBox" hidden style="margin-top:14px"><label>Proszki w kawomacie</label><div class="dosyp"><button type="button" data-dos="pelny">Dosypałem do pełna</button><button type="button" data-dos="brak">Nie dosypywałem</button><button type="button" data-dos="niepelny">Dosypałem, ale nie do pełna – zabrakło produktu</button></div></div>
     <div id="wizZadBox"><label>Do zrobienia przy tej wizycie</label>
     <div id="wizZad"></div></div>
     <label for="wizUw">Uwagi</label><textarea id="wizUw" placeholder="np. co było nie tak, co zostało zrobione"></textarea>
@@ -190,8 +226,8 @@ input,textarea,select{border-radius:8px;background:#f7f8fa;border-color:#dde2e8}
     <button type="button" class="btn sec" id="paczOdswiez">Odśwież</button>
   </section>
   <section class="card" id="wiecejBox" hidden>
-    <h2>Więcej</h2>
-    <div class="menuL"><button type="button" data-go="stat">Statystyki <span>›</span></button><button type="button" data-go="instr">Instrukcje <span>›</span></button><button type="button" data-go="aw">Zgłoś usterkę <span>›</span></button><button type="button" data-go="wyl">Wyloguj <span>›</span></button></div>
+    <div class="prof"><div class="avatar big" id="avatar2"></div><div><b id="kto"></b><div><span class="chip" id="rolaChip"></span></div></div><button type="button" id="wyloguj" hidden>Wyloguj</button></div>
+    <div class="menuL"><button type="button" data-go="rolka" hidden>Podgląd dla zarządu <span>›</span></button><button type="button" data-go="stat">Statystyki <span>›</span></button><button type="button" data-go="instr">Instrukcje <span>›</span></button><button type="button" data-go="aw">Zgłoś usterkę <span>›</span></button><button type="button" data-go="wyl">Wyloguj <span>›</span></button></div>
   </section>
   <section class="card" id="statBox" hidden>
     <h2>Statystyki</h2>
@@ -285,7 +321,7 @@ input,textarea,select{border-radius:8px;background:#f7f8fa;border-color:#dde2e8}
     if(fn==='pobierzDane')return fetch(API+'?akcja=dane',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
     return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args})})
       .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
-      .then(function(j){if(!j||!j.ok)throw new Error((j&&j.blad)||'Błąd zapisu');return j.wynik});
+      .then(function(j){if(!j||!j.ok){var e=new Error((j&&j.blad)||'Błąd zapisu');e.serwer=true;throw e}return j.wynik});
   }
   window.google={script:{get run(){
     var s=null,f=null,px,o={withSuccessHandler:function(x){s=x;return px},withFailureHandler:function(x){f=x;return px}};
@@ -421,7 +457,7 @@ $('add').addEventListener('click',function(){
 /* --- wysyłka z kolejką offline --- */
 function out(t,k){$('out').innerHTML=t?'<div class="msg '+k+'">'+esc(t)+'</div>':''}
 function pokazKolejke(){
-  $('queue').textContent=kolejka.length?'Czeka na wysłanie: '+kolejka.length:'Wszystko wysłane';
+  var nq=kolejka.length+(typeof PACZQ!=='undefined'?PACZQ.length:0)+(window.__wizN||0)+(window.__awN||0);$('queue').textContent=nq?'Czeka na wysłanie: '+nq:'Wszystko wysłane';
   var on=navigator.onLine;$('net').innerHTML='<span class="dot'+(on?'':' off')+'"></span>'+(on?'Online':'Brak zasięgu');
 }
 $('send').addEventListener('click',function(){
@@ -529,9 +565,9 @@ var samsung=/SamsungBrowser/.test(ua), edge=/Edg\//.test(ua);
 var pozniej=0;try{pozniej=+localStorage.getItem('zt_inst_pozniej')||0}catch(e){}
 var kroki;
 if(wbudowana)kroki='<ol><li>Ta strona otworzyła się wewnątrz innej aplikacji (np. Messenger, Gmail) – tam nie da się jej zainstalować.</li><li>Stuknij <b>⋮</b> lub <b>…</b> i wybierz <b>Otwórz w przeglądarce</b>'+(ios?' (Safari)':' (Chrome)')+'.</li><li>Tam pojawi się przycisk instalacji.</li></ol>';
-else if(ios)kroki='<ol><li>Otwórz tę stronę w <b>Safari</b>.</li><li>Stuknij <b>Udostępnij</b> (kwadrat ze strzałką w górę, na dole ekranu).</li><li>Przewiń i wybierz <b>Do ekranu początkowego</b>, potem <b>Dodaj</b>.</li><li>Od teraz otwieraj „Zgłoszenia” z kafelka na ekranie.</li></ol>';
-else if(samsung)kroki='<ol><li>Stuknij menu <b>≡</b> na dole ekranu.</li><li>Wybierz <b>Dodaj stronę do</b> → <b>Ekran startowy</b>.</li><li>Od teraz otwieraj „Zgłoszenia” z kafelka na ekranie.</li></ol>';
-else if(android)kroki='<ol><li>Stuknij <b>⋮</b> w prawym górnym rogu Chrome.</li><li>Wybierz <b>Zainstaluj aplikację</b> (albo <b>Dodaj do ekranu głównego</b> → <b>Zainstaluj</b>).</li><li>Od teraz otwieraj „Zgłoszenia” z kafelka na ekranie.</li></ol>';
+else if(ios)kroki='<ol><li>Otwórz tę stronę w <b>Safari</b>.</li><li>Stuknij <b>Udostępnij</b> (kwadrat ze strzałką w górę, na dole ekranu).</li><li>Przewiń i wybierz <b>Do ekranu początkowego</b>, potem <b>Dodaj</b>.</li><li>Od teraz otwieraj „Quatro Planer” z kafelka na ekranie.</li></ol>';
+else if(samsung)kroki='<ol><li>Stuknij menu <b>≡</b> na dole ekranu.</li><li>Wybierz <b>Dodaj stronę do</b> → <b>Ekran startowy</b>.</li><li>Od teraz otwieraj „Quatro Planer” z kafelka na ekranie.</li></ol>';
+else if(android)kroki='<ol><li>Stuknij <b>⋮</b> w prawym górnym rogu Chrome.</li><li>Wybierz <b>Zainstaluj aplikację</b> (albo <b>Dodaj do ekranu głównego</b> → <b>Zainstaluj</b>).</li><li>Od teraz otwieraj „Quatro Planer” z kafelka na ekranie.</li></ol>';
 else kroki='<ol><li>W pasku adresu kliknij ikonę <b>instalacji</b> (monitor ze strzałką) albo menu <b>'+(edge?'…':'⋮')+'</b> → <b>'+(edge?'Aplikacje → Zainstaluj tę witrynę jako aplikację':'Przesyłaj, zapisuj i udostępniaj → Zainstaluj stronę jako aplikację')+'</b>.</li><li>Aplikacja dostanie własne okno i skrót na pulpicie oraz w menu Start.</li></ol>';
 function pokaz(wymus){if(!wymus&&Date.now()-pozniej<3*864e5)return;$('inst').hidden=false}
 $('instKroki').innerHTML=kroki;
@@ -555,7 +591,7 @@ function pobierzPaczki(){
   if(!navigator.onLine){$('paczInfo').textContent='Brak zasięgu – pokazuję ostatnio pobrany stan.';return}
   $('paczInfo').textContent='Pobieranie stanu…';
   try{google.script.run.withSuccessHandler(function(d){PACZ=d;store.set('zt_pacz',d);
-      if(d.rola&&d.rola!==ROLA){ROLA=d.rola;store.set('zt_rola',ROLA);$('navPacz').textContent=ROLA==='magazynier'?'Magazyn':'Paczki'}
+      ustawFunkcje(d);
       $('paczInfo').textContent='Stan z '+new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})+'.';rysujPaczki()})
     .withFailureHandler(function(e){$('paczInfo').textContent=(e&&e.message)||'Nie udało się pobrać stanu.'}).danePaczek(PIN)}catch(e){}
 }
@@ -568,12 +604,14 @@ function rysujPaczki(){
   $('paczMagSel').innerHTML=mags.length>1?'<label for="paczMag">Magazyn</label><select id="paczMag">'+mags.map(function(m){return '<option value="'+esc(m.kod)+'"'+(m.kod===paczMag?' selected':'')+'>'+esc(m.nazwa)+'</option>'}).join('')+'</select>':'<p style="margin:0 0 6px;font-weight:700">'+esc(mags[0].nazwa)+'</p>';
   if($('paczMag'))$('paczMag').onchange=function(){paczMag=this.value;store.set('zt_paczmag',paczMag);rysujPaczki()};
   var m=mags.filter(function(x){return x.kod===paczMag})[0];
+  var SK=paczqSkutek();
   $('paczStany').innerHTML='<tr><td><b>Produkt</b></td><td class="n" style="font-size:15px">Paczki</td></tr>'+d.produkty.map(function(p){
-    var n=m.stany[p.kod]||0,mi=m.minima[p.kod],c=mi&&(mi.min||mi.ostr)?(n<=mi.min?'red':n<=mi.ostr?'ora':'gr'):'';
+    var n=(m.stany[p.kod]||0)+((SK[m.kod]||{})[p.kod]||0),mi=m.minima[p.kod],c=mi&&(mi.min||mi.ostr)?(n<=mi.min?'red':n<=mi.ostr?'ora':'gr'):'';
     return '<tr class="'+c+'"><td>'+esc(p.nazwa)+' <small style="color:var(--mute)">('+p.waga+' '+esc(p.jedn)+')</small></td><td class="n">'+n+'</td></tr>'}).join('');
   var akc=ROLA==='magazynier'?(m.typ==='Główny'?['Przyjęcie','Przekazanie','Zwrot','Utylizacja','Strata','Stany minimalne']:['Paczka zeszła','Przekazanie','Zwrot','Utylizacja','Strata','Stany minimalne']):['Paczka zeszła','Strata','Utylizacja'];
   $('paczAkc').innerHTML=akc.map(function(a){return '<button type="button" class="btn'+(a==='Paczka zeszła'||a==='Przyjęcie'?'':' sec')+'" data-pa="'+esc(a)+'">'+esc(a==='Przekazanie'?'Przekaż do terenu':a==='Zwrot'?'Zwrot z terenu':a)+'</button>'}).join('');
-  $('paczRuchy').innerHTML=(d.ruchy||[]).filter(function(r){return r.z===paczMag||r.do===paczMag}).slice(0,30).map(function(r){
+  var qh=PACZODRZ.map(function(x,i){return '<div class="rItem odrz"><b>Nie przyjęto:</b> '+esc(x.opis)+'<br><small>'+esc(x.czas)+' · '+esc(x.blad)+'</small> <button type="button" class="lnk" data-odrz="'+i+'">Rozumiem</button></div>'}).join('')+PACZQ.map(function(x){return '<div class="rItem czeka"><b>'+esc(x.opis)+'</b><br><small>'+esc(x.czas)+' · czeka na wysłanie</small></div>'}).join('');
+  $('paczRuchy').innerHTML=qh+(d.ruchy||[]).filter(function(r){return r.z===paczMag||r.do===paczMag}).slice(0,30).map(function(r){
     var opis=r.rodzaj==='Przekazanie'?'→ '+MAGN(r.do):r.rodzaj==='Zwrot'?MAGN(r.z)+' → magazyn główny':r.automat?r.automat:'';
     return '<div class="rItem'+(r.anul?' anul':'')+'"><b>'+esc(r.rodzaj)+'</b> · '+esc(PRODN(r.produkt))+' × '+r.paczki+(r.procent?' ('+r.procent+'%)':'')+(opis?' · '+esc(opis):'')+
       '<br><small>'+esc(r.data)+(r.nr?' · '+esc(r.nr):'')+' · '+esc(r.kto)+(r.uwagi?' · '+esc(r.uwagi):'')+(r.anul?' · anulowano':'')+'</small></div>'}).join('')||'<p class="hint">Brak wpisów.</p>';
@@ -638,14 +676,43 @@ function podepnijForm(a,m){
   };
 }
 function zamknijPacz(){$('paczForm').hidden=true;$('paczForm').innerHTML='';$('paczAkc').hidden=false;paczAkcja=null}
+var PACZQ=store.get('zt_paczq',[]),PACZODRZ=store.get('zt_paczodrz',[]),paczqTrwa=false;
+function paczqZapisz(){store.set('zt_paczq',PACZQ);store.set('zt_paczodrz',PACZODRZ);pokazKolejke()}
+function paczOpis(fn,args){if(fn==='zapiszRuch'){var r=args[0];return r.rodzaj+': '+(r.pozycje||[]).map(function(x){return PRODN(x.produkt)+' × '+x.paczki}).join(', ')+(r.automat?' · '+r.automat:'')}
+  return fn==='zapiszMinima'?'Stany minimalne – '+MAGN(args[0]):fn==='dodajKodyZwrotu'?'Dodanie kodów zwrotu':fn==='usunKodZwrotu'?'Usunięcie kodu '+args[0]:fn}
+/* każdy wpis najpierw trafia do telefonu, potem wysyła się sam – także bez zasięgu */
 function wyslijPacz(fn,args,ok){
   if(paczTrwa)return;
-  if(!navigator.onLine){$('paczOut').innerHTML='<div class="msg err">Brak sieci – nic nie zapisano. Spróbuj, gdy będzie zasięg.</div>';return}
+  var it={id:uid(),fn:fn,args:args,czas:new Date().toLocaleString('pl-PL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),opis:paczOpis(fn,args)};
+  PACZQ.push(it);paczqZapisz();
   paczTrwa=true;$('paczOut').innerHTML='<div class="msg wait">Zapisywanie…</div>';
-  var koniec=setTimeout(function(){if(paczTrwa){paczTrwa=false;$('paczOut').innerHTML='<div class="msg err">Brak odpowiedzi. Sprawdź „Ostatnie wpisy” po odświeżeniu, zanim zapiszesz ponownie.</div>'}},30000);
-  try{google.script.run.withSuccessHandler(function(r){clearTimeout(koniec);paczTrwa=false;ok(r)})
-    .withFailureHandler(function(e){clearTimeout(koniec);paczTrwa=false;$('paczOut').innerHTML='<div class="msg err">'+esc((e&&e.message)||'Nie udało się zapisać.')+'</div>'})[fn].apply(null,[PIN].concat(args))}catch(e){paczTrwa=false}
+  paczqWyslij(it.id,function(stan,w){paczTrwa=false;
+    if(stan==='ok'){ok(w);return}
+    if(stan==='odrz'){$('paczOut').innerHTML='<div class="msg err">'+esc(w)+'</div>';return}
+    zamknijPacz();rysujPaczki();$('paczOut').innerHTML='<div class="msg wait">Brak zasięgu – zapisano w telefonie ✓ Wyśle się samo, gdy wróci internet.</div>'});
 }
+function paczqWyslij(tylko,cb){
+  if(paczqTrwa&&!tylko){return}
+  var l=PACZQ.filter(function(x){return !tylko||x.id===tylko});if(!l.length||!PIN){cb&&cb('czeka');return}
+  if(!navigator.onLine){cb&&cb('czeka');return}
+  var it=l[0],done=false;paczqTrwa=true;
+  var koniec=setTimeout(function(){if(!done){done=true;paczqTrwa=false;cb&&cb('czeka')}},45000);
+  try{google.script.run.withSuccessHandler(function(w){if(done)return;done=true;clearTimeout(koniec);paczqTrwa=false;
+      PACZQ=PACZQ.filter(function(x){return x.id!==it.id});paczqZapisz();
+      if(cb)cb('ok',w);else{rysujPaczki();setTimeout(function(){paczqWyslij()},300);if(!PACZQ.length)pobierzPaczki()}})
+    .withFailureHandler(function(e){if(done)return;done=true;clearTimeout(koniec);paczqTrwa=false;var m=(e&&e.message)||'Nie udało się zapisać.';
+      if(/PIN|zablokowany/i.test(m)&&e.serwer){store.set('zt_pin','');PIN='';pokazLogin(m);return}
+      if(e&&e.serwer){PACZQ=PACZQ.filter(function(x){return x.id!==it.id});if(!cb){PACZODRZ.push({opis:it.opis,czas:it.czas,blad:m});}paczqZapisz();if(cb)cb('odrz',m);else{rysujPaczki();setTimeout(function(){paczqWyslij()},300)}return}
+      cb&&cb('czeka')})[it.fn].apply(null,[PIN].concat(it.args))}catch(er){paczqTrwa=false;cb&&cb('czeka')}
+}
+/* skutek wpisów czekających w telefonie – żeby stan na ekranie był aktualny */
+function paczqSkutek(){var st={},gl=((PACZ&&PACZ.magazyny||[]).filter(function(m){return m.typ==='Główny'})[0]||{}).kod||'MG';
+  PACZQ.filter(function(x){return x.fn==='zapiszRuch'}).forEach(function(x){var r=x.args[0],z=r.z,d=r.do;
+    if(r.rodzaj==='Przyjęcie')d=gl;if(r.rodzaj==='Przekazanie')z=gl;if(r.rodzaj==='Zwrot')d=gl;
+    (r.pozycje||[]).forEach(function(p){var n=p.paczki,add=function(m,v){if(!m)return;st[m]=st[m]||{};st[m][p.produkt]=(st[m][p.produkt]||0)+v};
+      if(r.rodzaj==='Przyjęcie')add(d,n);else if(r.rodzaj==='Przekazanie'||r.rodzaj==='Zwrot'){add(z,-n);add(d,n)}else if(r.rodzaj==='Paczka zeszła'||r.rodzaj==='Utylizacja')add(z,-n);else if(r.rodzaj==='Strata'&&+r.procent>=100)add(z,-n)})});return st}
+window.addEventListener('online',function(){paczqWyslij()});setInterval(function(){if(PACZQ.length)paczqWyslij()},30000);
+$('paczRuchy').addEventListener('click',function(e){var b=e.target.closest('[data-odrz]');if(!b)return;PACZODRZ.splice(+b.dataset.odrz,1);paczqZapisz();rysujPaczki()});
 $('paczAkc').addEventListener('click',function(e){var b=e.target.closest('[data-pa]');if(b)otworzPacz(b.dataset.pa)});
 $('paczKody').addEventListener('click',function(e){var b=e.target.closest('[data-kusun]');if(!b)return;if(!confirm('Usunąć kod '+b.dataset.kusun+'?'))return;wyslijPacz('usunKodZwrotu',[b.dataset.kusun],function(){pobierzPaczki()})});
 $('paczOdswiez').addEventListener('click',pobierzPaczki);
@@ -653,14 +720,14 @@ $('paczOdswiez').addEventListener('click',pobierzPaczki);
 
 /* ===================== Więcej: statystyki, instrukcje, Rolka ===================== */
 document.querySelectorAll('#wiecejBox [data-go]').forEach(function(b){b.addEventListener('click',function(){var g=b.dataset.go;
-  if(g==='stat'||g==='instr')ustawWidok(g);else if(g==='aw')otworzAwarie('');else if(g==='wyl')$('wyloguj').click()})});
+  if(g==='stat'||g==='instr'||g==='rolka')ustawWidok(g);else if(g==='aw')otworzAwarie('');else if(g==='wyl')$('wyloguj').click()})});
 function okres(v){var d=new Date(),iso=function(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)};
   if(v==='m0')return [iso(new Date(d.getFullYear(),d.getMonth(),1)),iso(d)];if(v==='m1')return [iso(new Date(d.getFullYear(),d.getMonth()-1,1)),iso(new Date(d.getFullYear(),d.getMonth(),0))];
   if(v==='d30'){var a=new Date(d);a.setDate(a.getDate()-30);return [iso(a),iso(d)]}return ['','']}
 var STAT=null;
 function rysujStat(pobierz){
-  if(pobierz){var o=okres($('stOkres').value);if(!navigator.onLine){$('stInfo').textContent='Brak zasięgu.';return}$('stInfo').textContent='Pobieranie…';
-    try{google.script.run.withSuccessHandler(function(d){STAT=d;$('stInfo').textContent=(o[0]?'Okres: '+o[0]+' – '+o[1]:'Od początku')+'.';
+  if(pobierz){var o=okres($('stOkres').value);var kSt='zt_stat_'+$('stOkres').value;if(!navigator.onLine){var c=store.get(kSt,null);if(c){STAT=c.d;$('stInfo').textContent='Brak zasięgu – dane zapisane w telefonie z '+c.t+'.';rysujStat(false)}else $('stInfo').textContent='Brak zasięgu.';return}$('stInfo').textContent='Pobieranie…';
+    try{google.script.run.withSuccessHandler(function(d){STAT=d;store.set(kSt,{d:d,t:new Date().toLocaleString('pl-PL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})});$('stInfo').textContent=(o[0]?'Okres: '+o[0]+' – '+o[1]:'Od początku')+'.';
       var k=$('stMag').value;$('stMag').innerHTML=d.magazyny.map(function(m){return '<option value="'+esc(m.kod)+'">'+esc(m.nazwa)+'</option>'}).join('');if(k)$('stMag').value=k;$('stMag').hidden=d.magazyny.length<2;rysujStat(false)})
       .withFailureHandler(function(e){$('stInfo').textContent=(e&&e.message)||'Nie udało się pobrać.'}).statPaczek(PIN,o[0],o[1])}catch(e){}return}
   if(!STAT)return;var mk=$('stMag').value||(STAT.magazyny[0]||{}).kod,w=STAT.wynik[mk];if(!w){$('stOut').innerHTML='<p class="hint">Brak przypisanego magazynu.</p>';return}
@@ -671,21 +738,11 @@ function rysujStat(pobierz){
     (w.straty.length?'<h3 style="font-size:16px;margin:16px 0 4px">Zgłoszone straty</h3>'+w.straty.slice().reverse().slice(0,30).map(function(s){var p=STAT.produkty.filter(function(x){return x.kod===s[1]})[0];return '<div class="rItem">'+esc(p?p.nazwa:s[1])+' '+s[2]+'%'+(s[3]?' · '+esc(s[3]):'')+'<br><small>'+esc(s[0])+' · '+esc(s[4])+(s[5]?' · '+esc(s[5]):'')+'</small></div>'}).join(''):'');
 }
 $('stOkres').addEventListener('change',function(){rysujStat(true)});$('stMag').addEventListener('change',function(){rysujStat(false)});
-var INSTR={
- pracownik:[['Rozpoczęcie dnia',['Otwórz aplikację i sprawdź „Trasa na dziś” – kolejność automatów i plan dnia.','Spakuj towar i pełne paczki proszków na trasę.','Przeczytaj ogłoszenie na górze ekranu, jeśli jest.']],
-  ['Wizyta w automacie',['Przy automacie naciśnij „Rozpocznij wizytę”.','Przejdź checklistę – każdy punkt OK albo Problem.','Kawomat dosyp zawsze do pełna. Jeśli zabrakło produktu – zaznacz „Nie dosypałem do pełna”.','Jeśli jest przegląd – odhacz wszystkie czynności.','Zrób zdjęcie i naciśnij „Zapisz wizytę”. Bez zasięgu wizyta wyśle się sama później.']],
-  ['Paczka zeszła',['Gdy paczka proszku jest pusta: Paczki → „Paczka zeszła”.','Wybierz produkt i automat, przy którym paczka się skończyła.','Wpisuj od razu – nie zbieraj na koniec dnia.']],
-  ['Strata i utylizacja',['Rozsypane lub zmarnowane: „Strata” – podaj % paczki i powód (100% = cała paczka).','Przeterminowane lub uszkodzone pełne paczki: „Utylizacja” z powodem.']],
-  ['Usterka',['Więcej → „Zgłoś usterkę” albo przycisk przy automacie.','Wybierz rodzaj, opisz krótko, dodaj zdjęcie. Kierownik dostanie e-mail.']],
-  ['Zwrot towaru i kod InPost',['Straty → „Zwrot do magazynu”, wpisz towar.','Naciśnij „Poproś o kod” – kod pojawi się w aplikacji.']]],
- magazynier:[['Przyjęcie dostawy',['Magazyn → wybierz „Magazyn główny” → „Przyjęcie”.','Przelicz paczki dwa razy i wpisz liczby. Dokument dostaje numer PZ.']],
-  ['Wydanie do terenu i zwrot',['„Do terenu”: wybierz magazyn i liczby paczek – numer PR.','„Zwrot z terenu”: wpisz dopiero, gdy paczki fizycznie wróciły – numer ZW.','Wydawaj najpierw paczki z najkrótszą datą ważności.']],
-  ['Utylizacja i straty',['Uszkodzone lub przeterminowane: „Utylizacja” z powodem.','Różnic na półkach nie poprawiaj sam – zgłoś kierownikowi.']],
-  ['Stany minimalne i kody',['„Stany minimalne”: minimum (czerwony) i ostrzeżenie (pomarańczowy) dla każdego magazynu.','Kody zwrotu InPost: wpisz w polu kodów (każdy w nowej linii). Wolny kod trafi do pracownika, który o niego poprosi.']],
-  ['Praca w terenie',['Jeśli też jeździsz w teren – Trasa i wizyty działają jak u pracownika, a „Paczka zeszła” jest w Twoim magazynie terenowym.']]],
- zarzad:[['Rolka',['Przewijaj karty palcem w górę i w dół – każda karta to jedna informacja.','Zielone = w porządku, czerwone lub pomarańczowe = wymaga uwagi.']],
-  ['Pytania do Claude',['Naciśnij „Kopiuj dane dla Claude”.','Otwórz swojego Claude, wklej dane i zadaj pytanie, np. „Które automaty mają przeglądy po terminie?”.']]]};
-function rysujInstr(){var l=INSTR[ROLA]||INSTR.pracownik;$('instrOut').innerHTML=l.map(function(s,i){return '<details'+(i===0?' open':'')+'><summary>'+esc(s[0])+'</summary><ol>'+s[1].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></details>'}).join('')}
+var INSTR_DOM=[{"f": "trasa", "tytul": "Rozpoczęcie dnia", "kroki": ["Otwórz aplikację i sprawdź „Trasa na dziś” – kolejność automatów i plan dnia.", "Spakuj towar i pełne paczki proszków na trasę.", "Przeczytaj ogłoszenie na górze ekranu, jeśli jest."]}, {"f": "trasa", "tytul": "Wizyta w automacie", "kroki": ["Przy automacie naciśnij „Rozpocznij wizytę”.", "Przejdź checklistę – każdy punkt OK albo Problem. Przy problemie opisz go w uwagach.", "Jeśli aplikacja pokazuje mycie albo przegląd – wykonaj i odhacz wszystkie czynności.", "Zrób zdjęcie i naciśnij „Zapisz wizytę”. Bez zasięgu wizyta wyśle się sama później."]}, {"f": "trasa", "tytul": "Proszki w kawomacie", "kroki": ["Proszki dosypujesz wtedy, kiedy trzeba – nie przy każdej wizycie.", "Jeśli dosypujesz – zawsze do pełna.", "Przy zapisie wizyty zaznacz: „Dosypałem do pełna”, „Nie dosypywałem” albo „Dosypałem, ale nie do pełna – zabrakło produktu”."]}, {"f": "trasa", "tytul": "Usterka", "kroki": ["Naciśnij „Zgłoś usterkę” przy automacie albo w menu Więcej.", "Wybierz rodzaj, opisz krótko i dodaj zdjęcie. Kierownik dostanie wiadomość.", "Po naprawie odhacz „Usterka usunięta” przy następnej wizycie."]}, {"f": "paczki", "tytul": "Paczka zeszła", "kroki": ["Gdy paczka proszku jest pusta: Paczki → „Paczka zeszła”.", "Wybierz produkt i automat, przy którym paczka się skończyła.", "Jeśli korzystasz z kilku magazynów – wybierz, z którego wziąłeś paczkę.", "Wpisuj od razu – nie zbieraj na koniec dnia."]}, {"f": "paczki", "tytul": "Strata i utylizacja paczek", "kroki": ["Rozsypane lub zmarnowane: „Strata” – podaj, ile procent paczki się zmarnowało, i powód (100% = cała paczka).", "Przeterminowane lub uszkodzone pełne paczki: „Utylizacja” z powodem."]}, {"f": "straty", "tytul": "Strata towaru z automatu", "kroki": ["Straty → „Strata towaru”, wybierz lokalizację i numer automatu.", "Dodaj każdy towar: przyczyna (przeterminowany/uszkodzony), termin ważności z opakowania, ilość.", "Naciśnij „Wyślij zgłoszenie”. Kierownik zaakceptuje je w panelu."]}, {"f": "straty", "tytul": "Zwrot towaru i kod nadania", "kroki": ["Straty → „Zwrot do magazynu”, wpisz towar tak samo jak przy stracie.", "Potrzebujesz kodu do paczki – naciśnij „Poproś o kod nadania”. Kod pojawi się w aplikacji."]}, {"f": "magazyn", "tytul": "Przyjęcie dostawy", "kroki": ["Magazyn → wybierz „Magazyn główny” → „Przyjęcie”.", "Przelicz paczki dwa razy i wpisz liczby. Dokument dostaje numer PZ."]}, {"f": "magazyn", "tytul": "Wydanie do terenu i zwrot", "kroki": ["„Przekazanie”: wybierz magazyn terenowy i liczby paczek – numer PR.", "„Zwrot”: wpisz dopiero, gdy paczki fizycznie wróciły – numer ZW.", "Wydawaj najpierw paczki z najkrótszą datą ważności."]}, {"f": "magazyn", "tytul": "Utylizacja i różnice", "kroki": ["Uszkodzone lub przeterminowane: „Utylizacja” z powodem.", "Różnic na półkach nie poprawiaj sam – zgłoś kierownikowi."]}, {"f": "magazyn", "tytul": "Stany minimalne i kody zwrotu", "kroki": ["„Stany minimalne”: minimum (czerwony) i ostrzeżenie (pomarańczowy) dla każdego magazynu.", "Kody zwrotu InPost wpisz w polu kodów (każdy w nowej linii). Wolny kod trafi do pracownika, który o niego poprosi."]}, {"f": "rolka", "tytul": "Rolka", "kroki": ["Przewijaj karty palcem w górę i w dół – każda karta to jedna informacja.", "Zielone = w porządku, czerwone lub pomarańczowe = wymaga uwagi."]}, {"f": "rolka", "tytul": "Pytania do Claude", "kroki": ["Naciśnij „Kopiuj dane dla Claude”.", "Otwórz swojego Claude, wklej dane i zadaj pytanie, np. „Które automaty mają przeglądy po terminie?”."]}];
+var PROC=store.get('zt_proc',null);
+var FUN_NAZWY={wszyscy:'Dla wszystkich',trasa:'Serwis automatów',paczki:'Proszki w trasie',magazyn:'Magazynier',straty:'Straty i zwroty towaru',rolka:'Podgląd dla zarządu'};
+function rysujInstr(){var l=PROC||INSTR_DOM.filter(function(x){return x.f==='wszyscy'||ma(x.f)});var grupy=l.map(function(x){return x.f}).filter(function(f,i,a){return a.indexOf(f)===i});var ost='';
+  $('instrOut').innerHTML=l.length?l.map(function(s,i){var h='';if(grupy.length>1&&s.f!==ost){ost=s.f;h='<h3 class="instrGr">'+esc(FUN_NAZWY[s.f]||s.f)+'</h3>'}return h+'<details'+(i===0?' open':'')+'><summary>'+esc(s.tytul)+'</summary><ol>'+s.kroki.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></details>'}).join(''):'<p class="hint">Brak instrukcji dla Twoich funkcji.</p>'}
 var ROLKA=store.get('zt_rolka',null);
 function pobierzRolke(){rysujRolke();if(!navigator.onLine)return;$('rkInfo').textContent='Pobieranie…';
   try{google.script.run.withSuccessHandler(function(d){ROLKA=d;store.set('zt_rolka',d);rysujRolke()}).withFailureHandler(function(e){$('rkInfo').textContent=(e&&e.message)||'Nie udało się pobrać.'}).rolkaDane(PIN)}catch(e){}}
@@ -697,6 +754,27 @@ $('rkKopiuj').addEventListener('click',function(){if(!ROLKA)return;var t=ROLKA.t
 
 /* ===================== PIN, trasa i wizyty ===================== */
 var PIN=store.get('zt_pin',''), IMIE=store.get('zt_imie',''), ROLA=store.get('zt_rola','pracownik');
+function funZRoli(r){return r==='magazynier'?['trasa','paczki','straty','magazyn']:r==='zarzad'?['rolka']:['trasa','paczki','straty']}
+var FUN=store.get('zt_fun',null)||funZRoli(ROLA);
+function ma(x){return FUN.indexOf(x)>=0}
+function tylkoRolka(){return ma('rolka')&&!ma('trasa')&&!ma('paczki')&&!ma('magazyn')&&!ma('straty')}
+function ustawFunkcje(d){if(!d)return false;var zm=false;
+  if(d.rola&&d.rola!==ROLA){ROLA=d.rola;store.set('zt_rola',ROLA);zm=true}
+  if(d.funkcje&&d.funkcje.length&&d.funkcje.slice().sort().join()!==FUN.slice().sort().join()){FUN=d.funkcje;store.set('zt_fun',FUN);zm=true}
+  if(d.procedury!==undefined){PROC=d.procedury&&d.procedury.length?d.procedury:null;store.set('zt_proc',PROC);if(widok==='instr')rysujInstr()}
+  if(zm)stosujFunkcje();return zm}
+function stosujFunkcje(){
+  $('navPacz').textContent=ROLA==='magazynier'?'Magazyn':'Paczki';
+  $('rolaChip').textContent=tylkoRolka()?'Zarząd':{pracownik:'Pracownik',magazynier:'Magazynier',zarzad:'Zarząd'}[ROLA]||'';
+  var dost={trasa:ma('trasa'),pacz:ma('paczki')||ma('magazyn'),zgl:ma('straty'),wiecej:true};
+  document.querySelectorAll('#nav .tog').forEach(function(x){x.hidden=!dost[x.dataset.w]});
+  var g=function(k){return document.querySelector('#wiecejBox [data-go="'+k+'"]')};
+  if(g('rolka'))g('rolka').hidden=!ma('rolka');if(g('stat'))g('stat').hidden=!dost.pacz;if(g('aw'))g('aw').hidden=!ma('trasa')&&!ma('straty');
+  $('nav').hidden=tylkoRolka();
+}
+function widokDozwolony(w){if(tylkoRolka())return 'rolka';
+  var ok={trasa:ma('trasa'),pacz:ma('paczki')||ma('magazyn'),zgl:ma('straty'),stat:ma('paczki')||ma('magazyn'),rolka:ma('rolka'),wiecej:true,instr:true};
+  if(ok[w])return w;return ma('trasa')?'trasa':(ma('paczki')||ma('magazyn'))?'pacz':ma('straty')?'zgl':ma('rolka')?'rolka':'wiecej'}
 var DANE=store.get('zt_dane',null);          // ostatnia odpowiedź danePracownika (do pracy bez zasięgu)
 var ODWIEDZONE=store.get('zt_odw',{});       // {numer: 'yyyy-mm-dd'} – wizyty zapisane na tym telefonie
 var widok=store.get('zt_widok','trasa'), pokazWszystkie=false, wiz=null;
@@ -726,7 +804,7 @@ function zalogujPin(){
     $('pinMsg').textContent='Brak zasięgu. Pierwsze logowanie wymaga internetu.';pinBuf='';rysujPin();return;
   }
   try{google.script.run.withSuccessHandler(function(r){
-      PIN=p;IMIE=r.imie;ROLA=r.rola||'pracownik';store.set('zt_rola',ROLA);store.set('zt_pin',PIN);store.set('zt_imie',IMIE);$('login').hidden=true;startPoLogowaniu();
+      PIN=p;IMIE=r.imie;ROLA=r.rola||'pracownik';store.set('zt_rola',ROLA);FUN=r.funkcje&&r.funkcje.length?r.funkcje:funZRoli(ROLA);store.set('zt_fun',FUN);PROC=r.procedury&&r.procedury.length?r.procedury:null;store.set('zt_proc',PROC);store.set('zt_pin',PIN);store.set('zt_imie',IMIE);$('login').hidden=true;startPoLogowaniu();
     }).withFailureHandler(function(err){
       var m=(err&&err.message)||'';
       if(/PIN|zablokowany/i.test(m)){$('pinMsg').textContent=m;pinBuf='';rysujPin();return}
@@ -740,20 +818,19 @@ $('wyloguj').addEventListener('click',function(){
 });
 function startPoLogowaniu(){
   setTimeout(function(){try{synchAwarie()}catch(e){}},500);
-  $('navPacz').textContent=ROLA==='magazynier'?'Magazyn':'Paczki';
-  $('rolaChip').textContent={pracownik:'Pracownik',magazynier:'Magazynier',zarzad:'Zarząd'}[ROLA]||'';
-  $('kto').textContent=IMIE;
-  if(ROLA==='zarzad'){ustawWidok('rolka');return}$('prac').value=IMIE;store.set('zt_prac',IMIE);$('prac').readOnly=true;
-  ustawWidok(widok);pobierzTrase();synchWizyty();
+  stosujFunkcje();
+  $('kto').textContent=IMIE;var ini=String(IMIE||'').split(/\s+/).filter(Boolean).map(function(x){return x[0]}).slice(0,2).join('').toUpperCase();$('avatar').textContent=ini;$('avatar2').textContent=ini;
+  if(tylkoRolka()){ustawWidok('rolka');return}$('prac').value=IMIE;store.set('zt_prac',IMIE);$('prac').readOnly=true;
+  ustawWidok(widok);if(ma('trasa')){pobierzTrase();synchWizyty()}
 }
 
 /* --- widoki: trasa / zgłoszenia --- */
 function ustawWidok(w){
-  if(ROLA==='zarzad')w='rolka';
-  widok=['zgl','pacz','wiecej','stat','instr','rolka'].indexOf(w)>=0?w:'trasa';store.set('zt_widok',widok==='rolka'?'trasa':widok);
-  var navW=widok==='stat'||widok==='instr'?'wiecej':widok;
+  w=widokDozwolony(w);
+  widok=['zgl','pacz','wiecej','stat','instr','rolka'].indexOf(w)>=0?w:'trasa';store.set('zt_widok',widok==='rolka'&&!tylkoRolka()?'wiecej':widok);
+  var navW=widok==='stat'||widok==='instr'||widok==='rolka'?'wiecej':widok;
   document.querySelectorAll('#nav .tog').forEach(function(x){x.classList.toggle('on',x.dataset.w===navW)});
-  $('nav').hidden=ROLA==='zarzad';
+  $('nav').hidden=tylkoRolka();
   var ex=widok==='wiecej'||widok==='stat'||widok==='instr'||widok==='rolka';
   $('wiecejBox').hidden=widok!=='wiecej';$('statBox').hidden=widok!=='stat';$('instrBox').hidden=widok!=='instr';$('rolkaBox').hidden=widok!=='rolka';
   if(ex){$('awBox').hidden=true;$('paczBox').hidden=true;$('trasaBox').hidden=true;$('wizBox').hidden=true;['modeCard','kimCard','towCard','listCard','kodBox'].forEach(function(id){$(id).hidden=true});
@@ -769,13 +846,14 @@ function ustawWidok(w){
   if(t)rysujTrase();
 }
 document.querySelectorAll('#nav .tog').forEach(function(b){b.addEventListener('click',function(){ustawWidok(b.dataset.w)})});
+$('avatar').addEventListener('click',function(){if(tylkoRolka())$('wyloguj').click();else ustawWidok('wiecej')});
 
 /* --- dane i podpowiedź trasy --- */
 function pobierzTrase(){
   if(!PIN||!navigator.onLine){rysujTrase();return}
   $('trasaInfo').textContent='Pobieranie aktualnych danych…';
   try{google.script.run.withSuccessHandler(function(d){
-      DANE=d;store.set('zt_dane',d);
+      DANE=d;store.set('zt_dane',d);ustawFunkcje(d);
       // wizyty już przyjęte przez serwer nie muszą być pamiętane lokalnie
       Object.keys(ODWIEDZONE).forEach(function(k){if(ODWIEDZONE[k]<dzisIso())delete ODWIEDZONE[k]});store.set('zt_odw',ODWIEDZONE);
       if(d.produkty&&d.produkty.length){produkty=d.produkty;store.set('zt_produkty',produkty)}
@@ -829,7 +907,7 @@ function otworzWizyte(num){
   $('wizZadBox').hidden=!zad.length&&!aw.length;
   $('wizZad').innerHTML=zad.map(function(z){var cz=z.czynnosci&&z.czynnosci.length?z.czynnosci:['Wykonano'];return '<div class="przeg'+(z.zostalo<0?' red':'')+'" data-zk="'+esc(z.kod)+'"><b>'+esc(z.nazwa)+'</b> <small>'+(z.zostalo<0?'PO TERMINIE '+(-z.zostalo)+' dni':z.zostalo===0?'termin dziś':'termin za '+z.zostalo+' dni')+'</small>'+cz.map(function(c){return '<label class="zadChk"><input type="checkbox" data-zc="'+esc(z.kod)+'" value="'+esc(c)+'"> <span>'+esc(c)+'</span></label>'}).join('')+'<small class="mute">Odhacz wszystkie czynności, jeśli robisz ten przegląd teraz. Jeśli nie – zostaw puste.</small></div>'}).join('')+
     aw.map(function(x){return '<label class="zadChk red"><input type="checkbox" data-awn="'+esc(x.id)+'"> <span><b>Usterka usunięta: '+esc(x.typ)+'</b>'+(x.opis?' – '+esc(x.opis):'')+(x.komentarz?'<br><small>Biuro: '+esc(x.komentarz)+'</small>':'')+'</span></label>'}).join('');
-  $('wizPelnyBox').hidden=a.typ!=='Kawa';$('wizNiepelny').checked=false;
+  $('wizPelnyBox').hidden=a.typ!=='Kawa';wiz.dos=null;document.querySelectorAll('[data-dos]').forEach(function(b){b.classList.remove('on')});
   $('wizUw').value='';$('wizFoto').value='';$('wizPrev').innerHTML='';$('wizOut').innerHTML='';$('wizProblem').hidden=true;
   ustawWidok('trasa');window.scrollTo(0,0);
 }
@@ -856,12 +934,14 @@ $('wizFoto').addEventListener('change',function(){
   img.onerror=function(){$('wizPrev').innerHTML='<p class="msg err">Nie udało się odczytać zdjęcia. Zrób je jeszcze raz.</p>'};
   img.src=url;
 });
+document.querySelectorAll('[data-dos]').forEach(function(b){b.addEventListener('click',function(){if(!wiz)return;wiz.dos=b.dataset.dos;document.querySelectorAll('[data-dos]').forEach(function(x){x.classList.toggle('on',x===b)})})});
 $('wizAnuluj').addEventListener('click',function(){wiz=null;ustawWidok('trasa')});
 $('wizZapisz').addEventListener('click',function(){
   if(!wiz)return;var items=wiz.items;
   for(var i=0;i<items.length;i++)if(wiz.lista[i]===undefined){$('wizOut').innerHTML='<div class="msg err">Odhacz wszystkie punkty listy (OK albo Problem).</div>';return}
   var bad=items.some(function(t,i){return !wiz.lista[i]});
   if(bad&&!$('wizUw').value.trim()){$('wizOut').innerHTML='<div class="msg err">Opisz problem w uwagach.</div>';$('wizUw').focus();return}
+  if(wiz.a.typ==='Kawa'&&!wiz.dos){$('wizOut').innerHTML='<div class="msg err">Zaznacz, czy dosypywałeś proszki do kawomatu.</div>';$('wizPelnyBox').scrollIntoView({block:'center'});return}
   if(!wiz.foto){$('wizOut').innerHTML='<div class="msg err">Zrób zdjęcie na potwierdzenie wizyty.</div>';return}
   var zad=[],awn=[],czyn={},niepelne=[];
   document.querySelectorAll('#wizZad [data-zk]').forEach(function(box){var k=box.dataset.zk,all=box.querySelectorAll('[data-zc]'),on=[];all.forEach(function(c){if(c.checked)on.push(c.value)});
@@ -869,7 +949,7 @@ $('wizZapisz').addEventListener('click',function(){
   if(niepelne.length){$('wizOut').innerHTML='<div class="msg err">'+esc(niepelne.join(', '))+': odhacz wszystkie czynności albo żadnej (przegląd zostanie na następną wizytę).</div>';return}document.querySelectorAll('#wizZad [data-awn]').forEach(function(c){if(c.checked)awn.push(c.dataset.awn)});
   var lista={};items.forEach(function(t,i){lista[t]=!!wiz.lista[i]});
   var d=new Date(),rodzaj=zad.length?zad.map(function(z){return z==='P1'?'Mycie i dezynfekcja':z==='P3'||z==='P4'?'Przegląd techniczny '+z:z}).join(' + '):'Serwis bieżący';
-  var w={id:uid(),automat:wiz.a.numer,data:dzisIso(),godzina:('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2),rodzaj:rodzaj+(awn.length?' + naprawa':''),start:wiz.start,awarie:awn,czynnosci:czyn,lista:lista,pelny:!(wiz.a.typ==='Kawa'&&$('wizNiepelny').checked),uwagi:$('wizUw').value.trim(),zadania:zad,zdjecie:{dane:wiz.foto,typ:'image/jpeg'}};
+  var w={id:uid(),automat:wiz.a.numer,data:dzisIso(),godzina:('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2),rodzaj:rodzaj+(awn.length?' + naprawa':''),start:wiz.start,awarie:awn,czynnosci:czyn,lista:lista,pelny:wiz.a.typ==='Kawa'?wiz.dos:true,uwagi:$('wizUw').value.trim(),zadania:zad,zdjecie:{dane:wiz.foto,typ:'image/jpeg'}};
   dodajDoKolejkiWizyt(w,function(ok){
     if(!ok){$('wizOut').innerHTML='<div class="msg err">Telefon nie ma miejsca na zapis zdjęcia. Usuń stare zdjęcia z telefonu i spróbuj ponownie.</div>';return}
     ODWIEDZONE[wiz.a.numer]=dzisIso();store.set('zt_odw',ODWIEDZONE);
@@ -890,7 +970,7 @@ function usunZKolejki(id){bazaWizyt(function(db){if(db)db.transaction('wizyty','
 var wizTrwa=false;
 function synchWizyty(){
   wizytyWKolejce(function(l){
-    $('wizQueue').textContent=l.length?'Wizyty czekające na wysłanie: '+l.length:'';
+    $('wizQueue').textContent=l.length?'Wizyty czekające na wysłanie: '+l.length:'';window.__wizN=l.length;pokazKolejke();
     if(wizTrwa||!l.length||!PIN||!navigator.onLine)return;
     wizTrwa=true;var w=l[0],koniec=setTimeout(function(){wizTrwa=false},60000);
     try{google.script.run.withSuccessHandler(function(){
@@ -934,14 +1014,14 @@ $('awWyslij').addEventListener('click',function(){
 var awTrwa=false;
 function synchAwarie(){
   bazaWizyt(function(db){if(!db)return;var q=db.transaction('awarie','readonly').objectStore('awarie').getAll();q.onsuccess=function(){
-    var l=q.result||[];if(awTrwa||!l.length||!PIN||!navigator.onLine)return;awTrwa=true;var x=l[0];var k=setTimeout(function(){awTrwa=false},60000);
+    var l=q.result||[];window.__awN=l.length;pokazKolejke();if(awTrwa||!l.length||!PIN||!navigator.onLine)return;awTrwa=true;var x=l[0];var k=setTimeout(function(){awTrwa=false},60000);
     try{google.script.run.withSuccessHandler(function(){clearTimeout(k);awTrwa=false;db.transaction('awarie','readwrite').objectStore('awarie').delete(x.id);$('trasaInfo').textContent='Usterka zgłoszona ✓ Kierownik dostał e-mail.';setTimeout(synchAwarie,400);pobierzTrase()})
       .withFailureHandler(function(){clearTimeout(k);awTrwa=false}).zglosAwarie(PIN,x)}catch(e){awTrwa=false}
   }});
 }
 window.addEventListener('online',synchAwarie);setInterval(synchAwarie,30000);
 
-if(PIN){$('login').hidden=true;startPoLogowaniu();if(navigator.onLine){try{google.script.run.withFailureHandler(function(err){var m=(err&&err.message)||'';if(/PIN|zablokowany/i.test(m)){store.set('zt_pin','');PIN='';pokazLogin(m)}}).withSuccessHandler(function(){}).zaloguj(PIN)}catch(e){}}}
+if(PIN){$('login').hidden=true;startPoLogowaniu();if(navigator.onLine){try{google.script.run.withFailureHandler(function(err){var m=(err&&err.message)||'';if(/PIN|zablokowany/i.test(m)){store.set('zt_pin','');PIN='';pokazLogin(m)}}).withSuccessHandler(function(r){if(ustawFunkcje(r))ustawWidok(widok)}).zaloguj(PIN)}catch(e){}}}
 else pokazLogin();
 
 })();

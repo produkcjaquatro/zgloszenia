@@ -1,6 +1,6 @@
 /* Zgłoszenia z trasy – praca bez internetu.
    Pliki aplikacji są zapisywane w telefonie; przy zasięgu pobierana jest najnowsza wersja. */
-const CACHE='zgloszenia-v13';
+const CACHE='zgloszenia-v21';
 const PLIKI=['./','index.html','manifest.webmanifest','ikona-192.png','ikona-512.png','ikona-maskable-512.png','apple-touch-icon.png','favicon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PLIKI)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
