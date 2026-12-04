@@ -690,11 +690,8 @@ function rysujPaczki(){
       '<br><small>'+esc(r.data)+(r.nr?' · '+esc(r.nr):'')+' · '+esc(r.kto)+(r.uwagi?' · '+esc(r.uwagi):'')+(r.anul?' · anulowano':'')+'</small></div>'}).join('')||'<p class="hint">Brak wpisów.</p>';
   if(ROLA==='magazynier'&&d.kodyZwrotu){
     var wolne=d.kodyZwrotu.filter(function(k){return k.status==='Wolny'}).length;
-    $('paczKody').innerHTML='<h3 style="margin:20px 0 4px;font-size:17px">Kody zwrotu InPost <small style="color:var(--mute)">('+wolne+' wolnych)</small></h3>'+
-      '<label for="kodNowe">Dodaj kody (każdy w nowej linii)</label><textarea id="kodNowe" inputmode="numeric" placeholder="np. 123456789"></textarea><button type="button" class="btn sec" id="kodDodaj">Dodaj kody</button>'+
-      d.kodyZwrotu.slice(0,40).map(function(k){return '<div class="kodP'+(k.status==='Wolny'?'':' uzyty')+'"><span><b>'+esc(k.kod)+'</b><br><small>'+(k.status==='Wolny'?'wolny · dodano '+esc(k.dodano):'wydany: '+esc(k.dla)+' · '+esc(k.kiedy))+'</small></span>'+(k.status==='Wolny'?'<button type="button" class="btn sec" style="width:auto;margin:0;min-height:40px;padding:6px 12px" data-kusun="'+esc(k.kod)+'">Usuń</button>':'')+'</div>'}).join('');
-    $('kodDodaj').onclick=function(){var t=$('kodNowe').value.split(/\n+/).map(function(x){return x.replace(/\s+/g,'')}).filter(String);if(!t.length)return;
-      wyslijPacz('dodajKodyZwrotu',[t],function(r){$('paczOut').innerHTML='<div class="msg ok">Dodano kodów: '+r.dodano+(r.pominieto?' (pominięto '+r.pominieto+' powtórzonych)':'')+'</div>';pobierzPaczki()})};
+    $('paczKody').innerHTML='<h3 style="margin:20px 0 4px;font-size:17px">Kody zwrotu InPost <small style="color:var(--mute)">('+wolne+' wolnych)</small></h3><p class="hint">Kody dodaje kierownik w panelu.</p>'+
+      d.kodyZwrotu.filter(function(k){return k.status!=='Wolny'}).slice(0,10).map(function(k){return '<div class="kodP uzyty"><span><b>'+esc(k.kod)+'</b><br><small>wydany: '+esc(k.dla)+' · '+esc(k.kiedy)+'</small></span></div>'}).join('');
   }else $('paczKody').innerHTML='';
 }
 function paczPola(a,m,zw){
