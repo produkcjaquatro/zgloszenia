@@ -530,7 +530,7 @@ $('add').addEventListener('click',function(){
 /* --- wysyłka z kolejką offline --- */
 function out(t,k){$('out').innerHTML=t?'<div class="msg '+k+'">'+esc(t)+'</div>':''}
 function pokazKolejke(){
-  var nq=kolejka.length+(typeof PACZQ!=='undefined'?PACZQ.length:0)+(window.__wizN||0)+(window.__awN||0)+(window.__wztN||0);$('queue').textContent=nq?'Czeka na wysłanie: '+nq:'Wszystko wysłane';
+  var nq=kolejka.length+(typeof PACZQ!=='undefined'?PACZQ.length:0)+(window.__wizN||0)+(window.__awN||0)+(window.__wztN||0)+(typeof MOMAQ!=='undefined'?MOMAQ.length:0);$('queue').textContent=nq?'Czeka na wysłanie: '+nq:'Wszystko wysłane';
   var on=navigator.onLine;$('net').innerHTML='<span class="dot'+(on?'':' off')+'"></span>'+(on?'Online':'Brak zasięgu');
 }
 $('send').addEventListener('click',function(){
@@ -969,9 +969,21 @@ function karta(a,naTrasie){
     '<button type="button" class="btn'+(naTrasie&&!odw?'':' sec')+'" data-wiz="'+esc(a.numer)+'">'+(odw?'Dodaj kolejną wizytę':'Rozpocznij wizytę')+'</button>'+
     '<div class="aLinks">'+(a.adres?'<a href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(a.adres)+'" target="_blank" rel="noopener">Nawiguj</a>':'')+'<button type="button" data-aw="'+esc(a.numer)+'">Zgłoś usterkę</button></div></div>';
 }
+/* --- MoMa uzupełniona później: odhaczanie (działa też bez zasięgu) --- */
+var MOMAQ=store.get('zt_momaq',[]);
+function momaHtml(){var l=((DANE&&DANE.momaDoUzupelnienia)||[]).filter(function(x){return MOMAQ.indexOf(x.id)<0});if(!l.length)return '';
+  return '<div class="msg" style="margin-bottom:12px;background:#fff4d6;color:#8a5a00;border:1px solid #f0d58a"><b>📝 Do uzupełnienia w MoMa</b>'+l.map(function(x){return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px"><span><b>'+esc(x.automat)+'</b> · wizyta '+esc(plDate(String(x.data).slice(0,10)))+' '+esc(String(x.data).slice(11,16))+'</span><button type="button" class="btn" style="width:auto;margin:0;min-height:40px;padding:6px 12px" data-momaok="'+esc(x.id)+'">MoMa uzupełniona ✓</button></div>'}).join('')+'</div>'}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-momaok]');if(!b)return;var id=b.dataset.momaok;if(MOMAQ.indexOf(id)<0)MOMAQ.push(id);store.set('zt_momaq',MOMAQ);
+  if(DANE&&DANE.momaDoUzupelnienia)DANE.momaDoUzupelnienia=DANE.momaDoUzupelnienia.filter(function(x){return x.id!==id});
+  var og=DANE&&DANE.ogloszenie&&DANE.ogloszenie.tekst;$('trasaOgl').innerHTML=(og?'<div class="msg wait" style="margin-bottom:12px">📢 '+esc(og)+'</div>':'')+momaHtml();pokazKolejke();momaWyslij()});
+var momaTrwa=false;
+function momaWyslij(){if(momaTrwa||!MOMAQ.length||!PIN||!navigator.onLine)return;momaTrwa=true;var id=MOMAQ[0];
+  google.script.run.withSuccessHandler(function(){momaTrwa=false;MOMAQ=MOMAQ.filter(function(x){return x!==id});store.set('zt_momaq',MOMAQ);pokazKolejke();setTimeout(momaWyslij,300)})
+    .withFailureHandler(function(er){momaTrwa=false;if(er&&er.serwer){MOMAQ=MOMAQ.filter(function(x){return x!==id});store.set('zt_momaq',MOMAQ);pokazKolejke()}}).momaUzupelniona(PIN,id)}
+window.addEventListener('online',momaWyslij);setInterval(momaWyslij,30000);setTimeout(momaWyslij,3000);
 function rysujTrase(info){
   if(!DANE){$('trasaInfo').textContent=info||(navigator.onLine?'Pobieranie danych…':'Brak danych – połącz się z internetem, żeby pobrać listę automatów.');$('trasaList').innerHTML='';return}
-  var og=DANE.ogloszenie&&DANE.ogloszenie.tekst;$('trasaOgl').innerHTML=og?'<div class="msg wait" style="margin-bottom:12px">📢 '+esc(og)+'</div>':'';
+  var og=DANE.ogloszenie&&DANE.ogloszenie.tekst;$('trasaOgl').innerHTML=(og?'<div class="msg wait" style="margin-bottom:12px">📢 '+esc(og)+'</div>':'')+momaHtml();
   var t=DANE.trasa||{automaty:[]},byNum={};DANE.automaty.forEach(function(a){byNum[a.numer]=a});
   var hm=function(m){m=Math.round(m);return Math.floor(m/60)+' h '+(m%60?m%60+' min':'')};
   $('trasaInfo').textContent=info||(('Dane z '+plDate(DANE.dzis)+'.')+(t.czas?' Plan na ok. '+hm(t.czas)+': przy automatach '+hm(t.praca)+', dojazd '+hm(t.dojazd)+', pakowanie '+t.pakowanie+' min.'+(t.pominiete&&t.pominiete.length?' Nie zmieściły się: '+t.pominiete.join(', ')+'.':''):''));
