@@ -275,6 +275,9 @@ body.rkFull #inst{display:none!important}
     <label for="wizFoto">Zdjęcie po obsłudze (obowiązkowe)</label>
     <input id="wizFoto" type="file" accept="image/*" capture="environment">
     <div id="wizPrev"></div>
+    <label for="wizLicz">Zdjęcie licznika prądu (opcjonalne)</label>
+    <input id="wizLicz" type="file" accept="image/*" capture="environment">
+    <div id="wizLiczPrev"></div>
     <button type="button" class="btn" id="wizZapisz">Zapisz wizytę</button>
     <button type="button" class="btn sec" id="wizAnuluj">Wróć do trasy</button>
     <div id="wizOut" style="margin-top:12px"></div>
@@ -1011,7 +1014,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-wiz]
 /* --- wizyta --- */
 function otworzWizyte(num){
   var a=null;(DANE&&DANE.automaty||[]).forEach(function(x){if(x.numer===num)a=x});if(!a)return;
-  var d0=new Date();wiz={a:a,lista:{},zad:{},foto:null,start:('0'+d0.getHours()).slice(-2)+':'+('0'+d0.getMinutes()).slice(-2)};
+  var d0=new Date();wiz={a:a,lista:{},zad:{},foto:null,licz:null,start:('0'+d0.getHours()).slice(-2)+':'+('0'+d0.getMinutes()).slice(-2)};
   var items=listaDla(a.typ);wiz.items=items;
   var zad=(a.zadania||[]);
   $('wizHead').innerHTML='<b>'+esc(a.numer)+'</b> '+esc(a.lokalizacja)+' <span class="aTyp">'+esc(a.typ)+'</span>';
@@ -1021,7 +1024,7 @@ function otworzWizyte(num){
   $('wizZad').innerHTML=zad.map(function(z){var cz=z.czynnosci&&z.czynnosci.length?z.czynnosci:['Wykonano'];return '<div class="przeg'+(z.zostalo<0?' red':'')+'" data-zk="'+esc(z.kod)+'"><b>'+esc(z.nazwa)+'</b> <small>'+(z.zostalo<0?'PO TERMINIE '+(-z.zostalo)+' dni':z.zostalo===0?'termin dziś':'termin za '+z.zostalo+' dni')+'</small>'+cz.map(function(c){return '<label class="zadChk"><input type="checkbox" data-zc="'+esc(z.kod)+'" value="'+esc(c)+'"> <span>'+esc(c)+'</span></label>'}).join('')+'<small class="mute">Odhacz wszystkie czynności, jeśli robisz ten przegląd teraz. Jeśli nie – zostaw puste.</small></div>'}).join('')+
     aw.map(function(x){return '<label class="zadChk red"><input type="checkbox" data-awn="'+esc(x.id)+'"> <span><b>Usterka usunięta: '+esc(x.typ)+'</b>'+(x.opis?' – '+esc(x.opis):'')+(x.komentarz?'<br><small>Biuro: '+esc(x.komentarz)+'</small>':'')+'</span></label>'}).join('');
   $('wizPelnyBox').hidden=a.typ!=='Kawa';wiz.dos=null;wiz.tow=null;wiz.moma=null;wiz.ak={};$('wizMomaPot').hidden=true;rysujAkcjeWizyty(a);document.querySelectorAll('[data-dos],[data-tow],[data-moma]').forEach(function(b){b.classList.remove('on')});
-  $('wizUw').value='';$('wizFoto').value='';$('wizPrev').innerHTML='';$('wizOut').innerHTML='';$('wizProblem').hidden=true;
+  $('wizUw').value='';$('wizFoto').value='';$('wizPrev').innerHTML='';$('wizLicz').value='';$('wizLiczPrev').innerHTML='';$('wizOut').innerHTML='';$('wizProblem').hidden=true;
   ustawWidok('trasa');window.scrollTo(0,0);
 }
 $('wizLista').addEventListener('click',function(e){
@@ -1045,6 +1048,17 @@ $('wizFoto').addEventListener('change',function(){
     wiz.foto=d.split(',')[1];$('wizPrev').innerHTML='<img src="'+d+'" alt="Zdjęcie z wizyty">';
   };
   img.onerror=function(){$('wizPrev').innerHTML='<p class="msg err">Nie udało się odczytać zdjęcia. Zrób je jeszcze raz.</p>'};
+  img.src=url;
+});
+$('wizLicz').addEventListener('change',function(){
+  var f=$('wizLicz').files[0];if(!f||!wiz)return;$('wizLiczPrev').innerHTML='<p class="hint">Przygotowanie zdjęcia…</p>';
+  var img=new Image(),url=URL.createObjectURL(f);
+  img.onload=function(){var m=1600,w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,m/Math.max(w,h));
+    var c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    var d=c.toDataURL('image/jpeg',0.8);URL.revokeObjectURL(url);wiz.licz=d.split(',')[1];
+    $('wizLiczPrev').innerHTML='<img src="'+d+'" alt="Zdjęcie licznika prądu"><button type="button" class="lnk" id="wizLiczDel" style="margin-top:4px">Usuń zdjęcie licznika</button>';
+    $('wizLiczDel').onclick=function(){wiz.licz=null;$('wizLicz').value='';$('wizLiczPrev').innerHTML=''}};
+  img.onerror=function(){$('wizLiczPrev').innerHTML='<p class="msg err">Nie udało się odczytać zdjęcia. Zrób je jeszcze raz.</p>'};
   img.src=url;
 });
 document.querySelectorAll('[data-dos]').forEach(function(b){b.addEventListener('click',function(){if(!wiz)return;wiz.dos=b.dataset.dos;document.querySelectorAll('[data-dos]').forEach(function(x){x.classList.toggle('on',x===b)});if(wiz.dos!=='brak'&&wiz.tow!=='tak')ustawTow('tak')})});
@@ -1079,7 +1093,7 @@ $('wizZapisz').addEventListener('click',function(){
   if(niepelne.length){$('wizOut').innerHTML='<div class="msg err">'+esc(niepelne.join(', '))+': odhacz wszystkie czynności albo żadnej (przegląd zostanie na następną wizytę).</div>';return}document.querySelectorAll('#wizZad [data-awn]').forEach(function(c){if(c.checked)awn.push(c.dataset.awn)});
   var lista={};items.forEach(function(t,i){lista[t]=!!wiz.lista[i]});
   var d=new Date(),rodzaj=(function(){var pr=zad.filter(function(z){return z==='P3'||z==='P4'});if(pr.length)return pr.map(function(z){return 'Przegląd techniczny '+z}).join(' + ');var inne=zad.filter(function(z){return z!=='P1'});return 'Zatowarowanie'+(zad.indexOf('P1')>=0?' + P1':'')+(inne.length?' + '+inne.join(' + '):'')})();
-  var w={id:uid(),automat:wiz.a.numer,data:dzisIso(),godzina:('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2),rodzaj:rodzaj+(awn.length?' + serwis':''),start:wiz.start,awarie:awn,czynnosci:czyn,lista:lista,pelny:wiz.a.typ==='Kawa'?wiz.dos:true,akcje:(wiz.a.akcje||[]).map(function(x){var d=wiz.ak[x.id]||{};return {id:x.id,wykonano:!!d.v,powod:d.v?'':(($('akp_'+x.id)||{}).value||'').trim(),kroki:[].filter.call(document.querySelectorAll('[data-akk="'+x.id+'"]'),function(c){return c.checked}).map(function(c){return c.value})}}),poprawki:[].filter.call(document.querySelectorAll('[data-popk]'),function(c){return c.checked}).map(function(c){return c.dataset.popk}),moma:wiz.tow==='tak'?wiz.moma:'nie',uwagi:$('wizUw').value.trim(),zadania:zad,zdjecie:{dane:wiz.foto,typ:'image/jpeg'}};
+  var w={id:uid(),automat:wiz.a.numer,data:dzisIso(),godzina:('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2),rodzaj:rodzaj+(awn.length?' + serwis':''),start:wiz.start,awarie:awn,czynnosci:czyn,lista:lista,pelny:wiz.a.typ==='Kawa'?wiz.dos:true,akcje:(wiz.a.akcje||[]).map(function(x){var d=wiz.ak[x.id]||{};return {id:x.id,wykonano:!!d.v,powod:d.v?'':(($('akp_'+x.id)||{}).value||'').trim(),kroki:[].filter.call(document.querySelectorAll('[data-akk="'+x.id+'"]'),function(c){return c.checked}).map(function(c){return c.value})}}),poprawki:[].filter.call(document.querySelectorAll('[data-popk]'),function(c){return c.checked}).map(function(c){return c.dataset.popk}),moma:wiz.tow==='tak'?wiz.moma:'nie',uwagi:$('wizUw').value.trim(),zadania:zad,zdjecie:{dane:wiz.foto,typ:'image/jpeg'},zdjecieLicznika:wiz.licz?{dane:wiz.licz,typ:'image/jpeg'}:null};
   dodajDoKolejkiWizyt(w,function(ok){
     if(!ok){$('wizOut').innerHTML='<div class="msg err">Telefon nie ma miejsca na zapis zdjęcia. Usuń stare zdjęcia z telefonu i spróbuj ponownie.</div>';return}
     ODWIEDZONE[wiz.a.numer]=dzisIso();store.set('zt_odw',ODWIEDZONE);
